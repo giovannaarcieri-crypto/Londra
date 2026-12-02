@@ -96,12 +96,28 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
 .day.on small{color:var(--mus)}
 .day.today::after{content:"OGGI";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-4deg);background:var(--red);color:#fff;font:400 12px/1 Anton,sans-serif;padding:3px 6px}
 .day:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.tix{position:relative;background:var(--c);color:var(--tc,#fff);border-radius:0;padding:20px 18px 26px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;overflow:hidden}
+.tix{position:relative;background:var(--c);color:var(--tc,#fff);border-radius:0;padding:0 18px 26px;display:block;gap:10px;align-items:center;overflow:hidden}
 .tix::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:var(--paper);clip-path:polygon(0 60%,4% 20%,8% 70%,13% 30%,18% 80%,23% 25%,28% 65%,34% 20%,39% 75%,45% 30%,50% 70%,56% 15%,61% 60%,67% 30%,72% 80%,78% 25%,83% 70%,89% 20%,94% 65%,100% 35%,100% 100%,0 100%)}
 .tlab{font-size:13px;font-weight:700;opacity:.9}
 .tix h3{margin:6px 0 6px;font-size:clamp(40px,10vw,64px)}
 .tix p{margin:0;font-size:15px;font-weight:500;opacity:.95}
-.dart{position:relative;width:150px;height:130px;margin:-6px -4px -10px 0}
+.coll{position:relative;overflow:hidden}
+.dh{height:clamp(190px,52vw,280px);margin:0 -18px 14px}
+.coll>*{position:absolute;display:block}
+.coll .tn{background:var(--tc2)}
+.coll img.cut{width:auto;filter:drop-shadow(0 5px 6px #0004)}
+.coll img.bw{filter:grayscale(1) contrast(1.15) drop-shadow(0 5px 6px #0004)}
+.coll img.pr{object-fit:cover;border:5px solid #fbf6ec;box-shadow:0 6px 14px #0004}
+.coll img.pr.bw{filter:grayscale(1) contrast(1.1);box-shadow:0 6px 14px #0004}
+.coll .tape{background:#f3e6b8;opacity:.85;height:16px;width:62px;box-shadow:0 1px 2px #0002}
+.coll .lb{font:400 clamp(16px,4.2vw,24px)/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:6px 10px 5px;white-space:nowrap;box-shadow:0 3px 6px #0003}
+.coll svg.st{height:auto;filter:drop-shadow(0 4px 6px #0004)}
+.coll svg.bm{width:100%;height:100%;left:0;top:0}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:10px;margin-bottom:14px}
+.phead h2{margin:0}
+.ph{height:clamp(130px,34vw,200px)}
+@media(max-width:520px){.phead{grid-template-columns:minmax(0,1fr)}.ph{order:-1;margin:0 -16px}}
+
 .dart>svg{width:100%;height:100%;display:block}
 .dart img{position:absolute;display:block}
 .dart .cut{filter:drop-shadow(0 3px 4px #0005)}
@@ -213,17 +229,17 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
 <section id="p-programma" class="panel" role="tabpanel">
   <div class="days" id="days" role="tablist" aria-label="Giorni del viaggio"></div>
   <div id="dcard">
-    <div class="tix"><div class="ttxt"><span class="tlab" id="dlab"></span><h3 class="disp" id="dtitle"></h3><p id="dsub"></p></div><div class="dart" id="dart" aria-hidden="true"></div></div>
+    <div class="tix"><div class="coll dh" id="dart" aria-hidden="true"></div><div class="ttxt"><span class="tlab" id="dlab"></span><h3 class="disp" id="dtitle"></h3><p id="dsub"></p></div></div>
     <div class="tbody"><p class="blk">Da avere pronto</p><ul class="ready" id="ready"></ul><p class="blk">Cosa fare</p><ul class="tl" id="tl"></ul><p class="blk">Mangiare senza glutine</p><ul class="food" id="food"></ul></div>
   </div>
 </section>
 <section id="p-prenota" class="panel" role="tabpanel" hidden>
-  <h2 class="disp">Da prenotare</h2>
+  <div class="phead"><h2 class="disp">Da prenotare</h2><div class="coll ph" data-col="prenota" aria-hidden="true"></div></div>
   <div class="prog"><svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#3a332b" stroke-width="8"/><circle id="arc" cx="30" cy="30" r="24" fill="none" stroke="#e8b83a" stroke-width="8" stroke-linecap="round" transform="rotate(-90 30 30)" stroke-dasharray="0 999"/></svg><div><b id="ptxt"></b><br><span>cose fatte</span></div></div>
   <div id="todo"></div>
 </section>
 <section id="p-viaggio" class="panel" role="tabpanel" hidden>
-  <h2 class="disp">Voli e hotel</h2>
+  <div class="phead"><h2 class="disp">Voli e hotel</h2><div class="coll ph" data-col="viaggio" aria-hidden="true"></div></div>
   <div class="pass" style="--pc:#e8b83a"><div class="top2"><span class="tlab">Andata · Ryanair · gio 24 giugno</span><div class="route"><b>CIA</b><i></i><b>STN</b></div><div class="times"><div>Roma Ciampino<b>10:35</b></div><div style="text-align:right">Londra Stansted<b>12:15</b></div></div></div><div class="bot"><span>Check-in online gratis<br>da 24 ore prima</span><div class="bars" data-bars></div></div></div>
   <div class="pass" style="--pc:#2f4e8c;--pt:#fff"><div class="top2"><span class="tlab">Ritorno · Ryanair · mer 30 giugno</span><div class="route"><b>STN</b><i></i><b>CIA</b></div><div class="times"><div>Londra Stansted<b>18:30</b></div><div style="text-align:right">Roma Ciampino<b>21:55</b></div></div></div><div class="bot"><span>Uscire dall'hotel<br>alle 15:00</span><div class="bars" data-bars></div></div></div>
   <div class="cards">
@@ -233,7 +249,7 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
   </div>
 </section>
 <section id="p-concerto" class="panel" role="tabpanel" hidden>
-  <h2 class="disp">U2 · Concerto</h2>
+  <div class="phead"><h2 class="disp">U2 · Concerto</h2><div class="coll ph" data-col="concerto" aria-hidden="true"></div></div>
   <div class="pass" style="--pc:#d7262b;--pt:#fff"><div class="top2"><span class="tlab">The Greatest Show On Earth · Tottenham Hotspur Stadium · ven 25 giugno</span><div class="route"><b>Cancelli 17:30</b></div><div class="times"><div>Partenza dall'hotel<b>16:15</b></div><div style="text-align:right">Arrivo allo stadio<b>~17:15</b></div></div></div><div class="bot"><span>Biglietti sul telefono<br>e borsa piccola</span><div class="bars" data-bars></div></div></div>
   <div class="cards">
     <div class="card"><h3>Andata</h3><ol class="steps"><li>A piedi fino a <b>Euston</b>, 8 min</li><li><span class="pill vic">Victoria</span> direzione <b>Walthamstow Central</b>, scendete a <b>Tottenham Hale</b>, 5 fermate</li><li>A piedi fino allo stadio, 20–25 min</li></ol></div>
@@ -241,12 +257,12 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
   </div>
 </section>
 <section id="p-gf" class="panel" role="tabpanel" hidden>
-  <h2 class="disp">Senza glutine</h2>
+  <div class="phead"><h2 class="disp">Senza glutine</h2><div class="coll ph" data-col="gf" aria-hidden="true"></div></div>
   <div class="gfnote"><b>Dite sempre "I'm coeliac"</b><p>Non solo "gluten free": così il personale fa attenzione anche alle contaminazioni. I locali con il marchio Coeliac UK sono controllati. Prima di andare verificate che siano ancora aperti: a Londra i locali cambiano spesso.</p></div>
   <div id="gfz"></div>
 </section>
 <section id="p-info" class="panel" role="tabpanel" hidden>
-  <h2 class="disp">Info utili</h2>
+  <div class="phead"><h2 class="disp">Info utili</h2><div class="coll ph" data-col="info" aria-hidden="true"></div></div>
   <div class="cards">
     <div class="card" style="background:var(--red);color:#fff;border-color:var(--red)"><h3>Emergenze</h3><p class="big">999 · 112</p><p>Polizia, ambulanza, vigili del fuoco</p><p><b>111</b> per assistenza medica non urgente</p></div>
     <div class="card"><h3>Pratiche</h3><p>Londra è <b>un'ora indietro</b> rispetto all'Italia</p><p>Sterline (£), si paga quasi ovunque con carta</p><p>Prese di tipo <b>G</b>: serve l'adattatore</p></div>
@@ -308,14 +324,39 @@ const ART=[
  ()=>g(80,74,0,1,`<g fill="#a9a39a"><rect x="-62" y="-26" width="18" height="52"/><rect x="-34" y="-26" width="18" height="52"/><rect x="-66" y="-36" width="54" height="12"/><rect x="2" y="-30" width="18" height="56"/><rect x="30" y="-30" width="18" height="56"/><rect x="-2" y="-40" width="54" height="12"/><rect x="58" y="-8" width="14" height="34"/></g><rect x="-80" y="26" width="160" height="6" rx="3" fill="#6f9a4a"/>`)+lbl(80,120,-3,"STONEHENGE","#ffd329","#0d0b12",12),
  ()=>g(54,66,-18,.9,`<path d="M-44 0 Q-44 -8 -30 -8 H34 Q50 -8 52 0 Q50 8 34 8 H-30 Q-44 8 -44 0Z" fill="#fff"/><path d="M-4 -8 L-22 -34 H-12 L14 -8Z M-4 8 L-22 34 H-12 L14 8Z" fill="#0a2a9e"/><path d="M-38 -8 L-46 -22 H-38 L-28 -8Z" fill="#e1251b"/>`)+g(118,72,8,.8,`<path d="M-14 -40 H14 V-32 Q24 -26 24 -4 Q24 28 0 40 Q-24 28 -24 -4 Q-24 -26 -14 -32Z" fill="#d9662b"/><path d="M-22 -4 H22 M-20 12 H20" stroke="#0d0b12" stroke-width="3"/><path d="M-24 -18 Q-36 -12 -26 4 M24 -18 Q36 -12 26 4" fill="none" stroke="#d9662b" stroke-width="5"/>`)+lbl(84,118,3,"CIAO LONDRA","#0d0b12","#fff",11)
 ];
-const PICS={
- 0:[["cut","img/bigben.webp","right:34%;bottom:0;height:118%"],["cut","img/phonebox.webp","right:2%;bottom:-4%;height:76%"]],
- 2:[["print","img/houses.jpg","right:26%;top:2%;width:62%;height:70%;transform:rotate(-6deg)"],["print","img/museum.jpg","right:0;bottom:0;width:58%;height:52%;transform:rotate(5deg)"]],
- 3:[["print","img/flowers.jpg","right:30%;top:0;width:60%;height:76%;transform:rotate(-5deg)"],["cut","img/towerbridge.webp","right:-4%;bottom:-2%;height:58%"]],
- 4:[["print","img/theatre.jpg","right:30%;top:4%;width:62%;height:68%;transform:rotate(-4deg)"],["cut","img/stpauls.webp","right:-2%;bottom:-6%;height:92%"]],
- 5:[["print","img/stonehenge.jpg","right:2%;top:12%;width:96%;height:70%;transform:rotate(-3deg)"]]
+const DAYCOL=[
+ [["tn","#2f4e8c",-4,8,58,92,-3,5],["cut","img/eye_t.webp",50,6,0,96,3],["cut","img/bigben.webp",22,-6,0,118,-2,"bw"],["cut","img/phonebox.webp",2,30,0,74,-5],["lb","Big Ben","#e8b83a","#191512",58,72,-5],["st","12:15|ARRIVO",74,6,22,"#191512","#e8b83a"]],
+ [["bm"],["tn","#f2a7b8",58,20,46,80,4,9],["cut","img/band.webp",2,10,0,96,0],["cut","img/bus.webp",30,34,0,70,-3],["st","U2|25.06",60,-2,34,"#191512","#e8b83a"],["lb","Cancelli 17:30","#d7262b","#fff",62,76,-4]],
+ [["tn","#2f4e8c",50,4,54,86,4,13],["pr","img/houses.jpg",4,8,46,78,-5],["pr","img/museum.jpg",50,26,44,62,4],["tape",14,4,-12],["tape",62,20,10],["lb","Portobello Rd","#d7262b","#fff",6,80,-3]],
+ [["tn","#e8b83a",-2,30,46,74,-4,17],["pr","img/flowers.jpg",6,6,42,74,-6],["cut","img/towerbridge_t.webp",44,22,0,62,2],["cut","img/guards.webp",80,4,0,98,0],["tape",16,2,-8],["lb","Columbia Rd","#191512","#fff",8,80,3]],
+ [["tn","#d7262b",54,0,50,100,3,19],["pr","img/theatre.jpg",4,10,52,74,-4],["cut","img/stpauls.webp",56,6,0,104,0,"bw"],["tape",20,6,-10],["lb","West End","#e8b83a","#191512",8,78,-4],["lb","Musical 19:30","#fff","#191512",62,82,3]],
+ [["tn","#e8b83a",-2,52,104,52,-2,23],["pr","img/stonehenge.jpg",8,6,84,80,-3,"bw"],["tape",40,0,-4],["lb","Stonehenge · 11:00","#191512","#fff",34,80,2]],
+ [["tn","#2f4e8c",-4,40,70,64,-3,29],["cut","img/bus.webp",4,20,0,84,-4],["cut","img/taxi.webp",44,52,0,46,2],["cut","img/guards.webp",80,0,0,100,0],["st","CIAO|LONDRA",56,-2,28,"#d7262b","#fff"]]
+];
+const PCOL={
+ prenota:[["tn","#e8b83a",8,14,70,80,-4,31],["cut","img/phonebox.webp",14,4,0,96,-4],["cut","img/taxi.webp",42,46,0,52,2],["lb","Da fare","#d7262b","#fff",60,14,5]],
+ viaggio:[["tn","#2f4e8c",4,18,88,74,3,37],["cut","img/bus.webp",8,6,0,92,-3],["cut","img/taxi.webp",50,44,0,52,2],["st","CIA|STN",66,-4,32,"#191512","#e8b83a"]],
+ concerto:[["bm"],["tn","#d7262b",20,26,64,70,-3,41],["cut","img/band.webp",6,2,0,100,0],["pr","img/drum.jpg",50,20,34,60,6],["st","U2|25.06",64,-6,34,"#191512","#e8b83a"]],
+ gf:[["tn","#7fd6a2",10,10,80,84,3,43],["pr","img/houses.jpg",14,6,38,82,-5],["pr","img/museum.jpg",52,22,38,60,6],["tape",24,2,-10],["lb","I'm coeliac","#191512","#fff",44,80,-3]],
+ info:[["tn","#f2a7b8",6,16,84,78,-3,47],["cut","img/phonebox.webp",10,0,0,100,-3],["cut","img/guards.webp",64,0,0,100,0],["lb","999 · 112","#d7262b","#fff",30,70,4]]
 };
+function starPts(){const a=[];for(let k=0;k<28;k++){const r=k%2?36:50,t=k*Math.PI/14-Math.PI/2;a.push((50+r*Math.cos(t)).toFixed(1)+","+(50+r*Math.sin(t)).toFixed(1))}return a.join(" ")}
+function tornPoly(seed){let q=seed*7919+1;const r=()=>(q=q*16807%2147483647)/2147483647;const pts=[];const ed=(x0,y0,x1,y1,n)=>{for(let k=0;k<n;k++){const f=k/n,j=r()*6;pts.push(((x0+(x1-x0)*f)+(y0===y1?0:(x0===0?j:-j))).toFixed(1)+"% "+((y0+(y1-y0)*f)+(x0===x1?0:(y0===0?j:-j))).toFixed(1)+"%")}};ed(0,0,100,0,14);ed(100,0,100,100,10);ed(100,100,0,100,14);ed(0,100,0,0,10);return "polygon("+pts.join(",")+")"}
+function renderCol(el,spec){
+ el.innerHTML=(spec||[]).map(p=>{
+  const k=p[0];
+  if(k==="tn")return '<i class="tn" style="--tc2:'+p[1]+';left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg);clip-path:'+tornPoly(p[7])+'"></i>';
+  if(k==="cut")return '<img class="cut'+(p[7]?" "+p[7]:"")+'" src="'+p[1]+'" alt="" style="left:'+p[2]+'%;top:'+p[3]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg)">';
+  if(k==="pr")return '<img class="pr'+(p[7]?" "+p[7]:"")+'" src="'+p[1]+'" alt="" style="left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg)">';
+  if(k==="tape")return '<i class="tape" style="left:'+p[1]+'%;top:'+p[2]+'%;transform:rotate('+p[3]+'deg)"></i>';
+  if(k==="lb")return '<span class="lb" style="background:'+p[2]+';color:'+p[3]+';left:'+p[4]+'%;top:'+p[5]+'%;transform:rotate('+p[6]+'deg)">'+esc(p[1])+'</span>';
+  if(k==="st"){const t=p[1].split("|");return '<svg class="st" viewBox="0 0 100 100" style="left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;max-width:150px;transform:rotate(8deg)"><polygon points="'+starPts()+'" fill="'+p[5]+'"/><text x="50" y="50" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="'+(t[0].length>4?17:26)+'" fill="'+p[6]+'">'+esc(t[0])+'</text><text x="50" y="70" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#fff">'+esc(t[1]||"")+'</text></svg>'}
+  if(k==="bm")return '<svg class="bm" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M20 0 L36 60 H4Z M80 0 L96 60 H64Z M50 0 L62 60 H38Z" fill="#fff" opacity=".16"/></svg>';
+  return "";
+ }).join("");
+}
 const dart=document.getElementById("dart");
+
 /* app */
 const KEY="londra27-v1";let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
@@ -358,7 +399,7 @@ for(const b of document.querySelectorAll("[data-bars]")){let h="",q=11;for(let k
 const days=document.getElementById("days"),tl=document.getElementById("tl"),tix=document.querySelector(".tix");
 function drawDays(){
  days.innerHTML=DAYS.map((x,k)=>'<button class="day'+(k===sel?" on":"")+(k===ti?" today":"")+'" role="tab" aria-selected="'+(k===sel)+'" data-k="'+k+'" id="day'+k+'"><small>'+x.n+'</small><b>'+Number(x.d.slice(8))+'</b></button>').join("");
- const x=DAYS[sel];tix.style.setProperty("--c",x.c);tix.style.setProperty("--tc",x.tc||"#fff");dart.innerHTML=PICS[sel]?PICS[sel].map(p=>'<img class="'+p[0]+'" src="'+p[1]+'" alt="" style="'+p[2]+'">').join(""):'<svg viewBox="0 0 160 130"><defs><filter id="dsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter></defs>'+ART[sel]()+'</svg>';
+ const x=DAYS[sel];tix.style.setProperty("--c",x.c);tix.style.setProperty("--tc",x.tc||"#fff");renderCol(dart,DAYCOL[sel]);
  document.getElementById("dlab").textContent="Giorno "+(sel+1)+" di 7 · "+x.n+" "+Number(x.d.slice(8))+" giugno";
  document.getElementById("dtitle").textContent=x.t;
  document.getElementById("dsub").textContent=x.s;
@@ -395,6 +436,7 @@ showTab(location.hash.slice(1));
 document.getElementById("gfz").innerHTML=ZONES.map(z=>'<div class="zone"><h3>'+esc(z[0])+'</h3><ul class="food">'+z[1].map(fli).join("")+'</ul></div>').join("")+'<div class="legend"><span>'+T.c+' tutto il locale</span><span>'+T.u+' accreditato</span><span>'+T.o+' opzioni dedicate</span></div>';
 for(const r of document.querySelectorAll(".row"))r.addEventListener("click",()=>{showTab(r.dataset.go);window.scrollTo({top:0})});
 {const tt=document.getElementById("totop");addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>600),{passive:true});tt.addEventListener("click",()=>window.scrollTo({top:0}))}
+for(const el of document.querySelectorAll("[data-col]"))renderCol(el,PCOL[el.dataset.col]);
 drawDays();drawTodo();
 }
 </script>
