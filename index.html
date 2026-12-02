@@ -114,6 +114,16 @@ h2{font:900 clamp(32px,6vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.04e
 .steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 14px/26px "Inter Tight",sans-serif;text-align:center}
 .pill{display:inline-block;font-weight:700;font-size:13px;color:#fff;border-radius:999px;padding:1px 9px;white-space:nowrap}
 .vic{background:#0098d4}.pic{background:#1c3f94}
+.food{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}
+.food li{background:var(--bg);border-radius:16px;padding:10px 14px}
+.food b{display:block;font-size:16px}
+.food li>span{color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.t100{background:var(--ok);color:#fff}.tcuk{background:var(--yel);color:#0d0b12}.topt{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.zone{margin-top:16px}
+.zone h3{margin:0 0 8px;font:800 20px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.zone .food li{background:var(--card);box-shadow:var(--sh)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 0;font-size:14px;color:var(--soft)}
 .note{font-size:14px;color:var(--soft);margin:22px 0 40px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .reset{font:inherit;font-size:14px;background:var(--card);border:0;color:var(--soft);border-radius:999px;padding:9px 15px;cursor:pointer;min-height:40px;box-shadow:var(--sh)}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.collage{max-height:300px;margin-top:-4px}}
@@ -130,13 +140,13 @@ h2{font:900 clamp(32px,6vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.04e
   </div>
   <svg class="collage" id="collage" viewBox="0 0 440 330" role="img" aria-label="Collage di simboli di Londra: autobus rosso, cabina telefonica, Big Ben, taxi nero, buca delle lettere, tazza di tè, ombrello e timbro postale"></svg>
 </header>
-<nav><div class="wrap" role="tablist" aria-label="Sezioni" id="tabs"><button role="tab" data-tab="programma">Programma</button><button role="tab" data-tab="prenota">Da prenotare</button><button role="tab" data-tab="viaggio">Voli e hotel</button><button role="tab" data-tab="concerto">Concerto</button><button role="tab" data-tab="info">Info utili</button></div></nav>
+<nav><div class="wrap" role="tablist" aria-label="Sezioni" id="tabs"><button role="tab" data-tab="programma">Programma</button><button role="tab" data-tab="prenota">Da prenotare</button><button role="tab" data-tab="viaggio">Voli e hotel</button><button role="tab" data-tab="concerto">Concerto</button><button role="tab" data-tab="gf">Senza glutine</button><button role="tab" data-tab="info">Info utili</button></div></nav>
 <main class="wrap">
 <section id="p-programma" class="panel" role="tabpanel">
   <div class="days" id="days" role="tablist" aria-label="Giorni del viaggio"></div>
   <div id="dcard">
     <div class="tix"><div class="ttxt"><span class="tlab" id="dlab"></span><h3 id="dtitle"></h3><p id="dsub"></p></div><svg class="dart" id="dart" viewBox="0 0 160 130" aria-hidden="true"></svg></div>
-    <div class="tbody"><p class="blk">Da avere pronto</p><ul class="ready" id="ready"></ul><p class="blk">Cosa fare</p><ul class="tl" id="tl"></ul></div>
+    <div class="tbody"><p class="blk">Da avere pronto</p><ul class="ready" id="ready"></ul><p class="blk">Cosa fare</p><ul class="tl" id="tl"></ul><p class="blk">Dove mangiare senza glutine</p><ul class="food" id="food"></ul></div>
   </div>
 </section>
 <section id="p-prenota" class="panel" role="tabpanel" hidden>
@@ -162,6 +172,11 @@ h2{font:900 clamp(32px,6vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.04e
     <div class="card"><h3>Ritorno</h3><p>Stesso percorso al contrario fino a Euston.</p><p>Se Tottenham Hale è troppo affollata, prendete la stessa linea a <b>Seven Sisters</b>.</p><p class="k">Qualche giorno prima controllate su TfL chiusure o lavori.</p></div>
   </div>
 </section>
+<section id="p-gf" class="panel" role="tabpanel" hidden>
+  <h2>Senza glutine</h2>
+  <div class="prog" style="display:block"><b style="font-size:22px">Prima regola: dite sempre "I'm coeliac"</b><p style="margin:6px 0 0;font-size:15px">Non solo "gluten free": così il personale fa attenzione anche alle contaminazioni. I locali con il marchio <b>Coeliac UK</b> sono controllati. Prima di andare verificate che siano ancora aperti: a Londra i locali cambiano spesso.</p></div>
+  <div id="gfz"></div>
+</section>
 <section id="p-info" class="panel" role="tabpanel" hidden>
   <h2>Info utili</h2>
   <div class="cards">
@@ -180,7 +195,7 @@ const DAYS=[
  {d:"2027-06-25",n:"Ven",c:"#0a2a9e",t:"Camden e concerto",s:"Mattina a Camden, cancelli alle 17:30",i:[["9:30","Camden Market","Linea Northern da Euston, 2 fermate: andate presto, apre verso le 10"],["12:00","Primrose Hill","Vista sullo skyline e pranzo leggero"],["13:30","Riposo in hotel","Doccia, cambio e telefono in carica"],["16:15","Partenza per lo stadio","A piedi a Euston, linea Victoria fino a Tottenham Hale, poi 20–25 min a piedi"],["17:30","Apertura cancelli","Tottenham Hotspur Stadium"],["Sera","Concerto","Ritorno con la linea Victoria fino a Euston"]]},
  {d:"2027-06-26",n:"Sab",c:"#ffd329",tc:"#0d0b12",t:"Notting Hill e Kensington",s:"Mercato del sabato e musei gratuiti",i:[["Mattina","Portobello Road Market","Il sabato c'è il mercato completo"],["12:30","Hyde Park e Kensington Gardens","Picnic o passeggiata"],["15:00","Natural History Museum o V&A","Gratuiti, linea Piccadilly diretta per Russell Square"],["17:30","Harrods","Food Hall, sempre sulla Piccadilly"]]},
  {d:"2027-06-27",n:"Dom",c:"#0098d4",t:"East London e Torre",s:"Mercati della domenica",i:[["9:00","Columbia Road Flower Market","Solo la domenica, meglio presto"],["12:00","Brick Lane e Shoreditch","Street art, mercati e bagel"],["14:30","Torre di Londra","Gioielli della Corona"],["17:30","Tower Bridge","Attraversatelo a piedi"],["Sera","Sky Garden","Gratuito su prenotazione"]]},
- {d:"2027-06-28",n:"Lun",c:"#e1251b",t:"Città, Abbey e musical",s:"St Paul's → Bankside → Westminster",i:[["9:00","St Paul's Cathedral","Salite sulla cupola appena apre"],["10:30","Millennium Bridge e Tate Modern","Vista dal decimo piano"],["13:00","Borough Market","Pranzo, 10 minuti a piedi lungo il fiume"],["15:00","Westminster Abbey","Controllate l'orario dell'ultimo ingresso"],["17:00","St James's Park e Buckingham Palace","Passeggiata fino al palazzo"],["19:30","Musical nel West End","Spettacolo serale"]]},
+ {d:"2027-06-28",n:"Lun",c:"#e1251b",t:"Città, Abbey e musical",s:"St Paul's → Bankside → Westminster",i:[["9:00","St Paul's Cathedral","Salite sulla cupola appena apre"],["10:30","Millennium Bridge e Tate Modern","Vista dal decimo piano"],["13:00","Pranzo a Bankside","Borough Market il lunedì è chiuso: vedi sotto dove mangiare"],["15:00","Westminster Abbey","Controllate l'orario dell'ultimo ingresso"],["17:00","St James's Park e Buckingham Palace","Passeggiata fino al palazzo"],["19:30","Musical nel West End","Spettacolo serale"]]},
  {d:"2027-06-29",n:"Mar",c:"#0a2a9e",t:"Stonehenge",s:"Gita in giornata via Salisbury",i:[["8:30","Treno Waterloo → Salisbury","Linea Northern da Euston a Waterloo, poi circa 1 ora e mezza"],["10:15","Stonehenge Tour bus","Dalla stazione di Salisbury, circa 33 minuti"],["11:00","Stonehenge","Ingresso a orario prenotato"],["15:00","Cattedrale di Salisbury","Custodisce una copia originale della Magna Carta"],["Sera","Rientro a Londra","Treno Salisbury → Waterloo"]]},
  {d:"2027-06-30",n:"Mer",c:"#ffd329",tc:"#0d0b12",t:"Ultima mattina e partenza",s:"Volo alle 18:30 da Stansted",i:[["10:00","Check-out e trolley in deposito","Chiedete all'hotel di tenervi il bagaglio"],["10:30","British Museum","10 minuti a piedi, gratuito"],["13:00","Pranzo a Bloomsbury",""],["15:00","Partenza per Stansted","Euston, linea Victoria, Tottenham Hale, Stansted Express"]]}
 ];
@@ -232,6 +247,27 @@ const KEY="londra27-v1";let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const T={c:'<span class="tag t100">100% senza glutine</span>',u:'<span class="tag tcuk">Coeliac UK</span>',o:'<span class="tag topt">menu senza glutine</span>'};
+const FOOD=[
+ [["Honest Burgers Covent Garden","33 Southampton St · panini senza glutine e friggitrice dedicata","o"],["Hobson's Fish & Chips","31 John Adam St, Charing Cross · fish & chips con menu senza glutine","o"]],
+ [["Maize Blaze, Camden Market","Cucina colombiana, banco tutto senza glutine","c"],["Banco di arepas, Camden Lock Place","Arepas di mais, tutto senza glutine","c"],["Allo stadio","Portate uno snack sicuro: l'offerta senza glutine non è garantita",""]],
+ [["Libby's, Notting Hill","Panetteria tutta senza glutine: colazione o merenda","c"],["Los Mochis, Notting Hill","Fusion giapponese-messicana, menu tutto senza glutine","c"]],
+ [["Wicked Fish, Spitalfields","Fish & chips in un locale dedicato senza glutine, accanto allo Spitalfields Market","c"],["Honest Burgers","Ce ne sono anche verso Liverpool Street e Shoreditch","o"]],
+ [["Honest Burgers Borough","Merchant House, 5–7 Southwark St · per il pranzo","o"],["Pho","Catena vietnamita con menu separato, ce n'è una a Soho prima del musical","u"],["Indigo at One Aldwych","Cena elegante tutta senza glutine e senza lattosio, per una sera speciale","c"]],
+ [["Pranzo al sacco","Portate da Londra panini e snack sicuri: a Salisbury e a Stonehenge l'offerta non è garantita",""]],
+ [["Niche, Angel","197–199 Rosebery Ave · il primo ristorante 100% senza glutine accreditato Coeliac UK; 15 minuti dall'hotel","c"],["Snack per il volo","In aeroporto l'offerta è limitata: compratene in città",""]]
+];
+const ZONES=[
+ ["Vicino all'hotel · Bloomsbury, King's Cross, Angel",[["Niche","Angel, 197–199 Rosebery Ave · cucina britannica, anche il roast della domenica","c"],["Pho","Catena vietnamita, menu separato","u"],["Honest Burgers","Varie sedi, anche King's Cross · panini senza glutine, friggitrice dedicata","o"]]],
+ ["Covent Garden e Westminster",[["Honest Burgers Covent Garden","33 Southampton St","o"],["Hobson's Fish & Chips","31 John Adam St, Charing Cross","o"],["Indigo at One Aldwych","Ristorante elegante tutto senza glutine","c"],["Urban Greens","Insalate, catena tutta senza glutine con varie sedi","c"]]],
+ ["Camden",[["Maize Blaze","Camden Market, cucina colombiana","c"],["Banco di arepas","Camden Lock Place","c"],["Honest Burgers Camden","","o"]]],
+ ["Notting Hill e Kensington",[["Libby's","Panetteria e caffè","c"],["Los Mochis","Fusion giapponese-messicana","c"]]],
+ ["East London · Shoreditch e Spitalfields",[["Wicked Fish","Fish & chips, accanto allo Spitalfields Market","c"]]],
+ ["Borough e Bankside",[["Tacos Padre","Banco di tacos al Borough Market","c"],["Free From Bakehouse","Dolci al Borough Market","c"],["Honest Burgers Borough","5–7 Southwark St","o"]]],
+ ["Catene affidabili ovunque",[["Honest Burgers","Quasi tutto il menu è senza glutine, friggitrice dedicata in molte sedi","o"],["Pho","Menu separato","u"],["Pizza Express","Pizza con base senza glutine","o"]]]
+];
+const fli=r=>'<li><b>'+esc(r[0])+(r[2]?T[r[2]]:"")+'</b>'+(r[1]?'<span>'+esc(r[1])+'</span>':"")+'</li>';
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const ti=DAYS.findIndex(x=>pd(x.d).getTime()===today.getTime());
@@ -248,6 +284,7 @@ function drawDays(){
  document.getElementById("dsub").textContent=x.s;
  const rd=READY[sel]||[];
  document.getElementById("ready").innerHTML=rd.length?rd.map((r,j)=>{const id="r"+sel+"-"+j,on=!!st[id];return '<li class="'+(on?"done":"")+'"><input type="checkbox" class="chk" id="'+id+'"'+(on?" checked":"")+'><label for="'+id+'">'+esc(r)+'</label></li>'}).join(""):'<li class="empty">Niente di speciale oggi</li>';
+ document.getElementById("food").innerHTML=(FOOD[sel]||[]).map(fli).join("");
  tl.innerHTML=x.i.map((r,j)=>{const id="d"+sel+"-"+j,on=!!st[id];return '<li class="'+(on?"done":"")+'"><span class="t">'+esc(r[0])+'</span><div><h4>'+esc(r[1])+'</h4>'+(r[2]?'<p>'+esc(r[2])+'</p>':"")+'</div><input type="checkbox" class="chk" id="'+id+'" aria-label="Fatto: '+esc(r[1])+'"'+(on?" checked":"")+'></li>'}).join("");
 }
 function drawTodo(){
@@ -260,7 +297,7 @@ days.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;
 days.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;sel=(sel+(e.key==="ArrowRight"?1:6))%7;drawDays();document.getElementById("day"+sel).focus()});
 document.addEventListener("change",e=>{const c=e.target;if(!c.classList.contains("chk"))return;if(c.checked)st[c.id]=1;else delete st[c.id];save();if(c.id.startsWith("t-"))drawTodo();else drawDays()});
 document.getElementById("reset").addEventListener("click",function(){if(this.dataset.sure){st={};save();drawDays();drawTodo();this.textContent="Azzera le spunte";delete this.dataset.sure}else{this.dataset.sure=1;this.textContent="Tocca di nuovo per confermare"}});
-const TABS=["programma","prenota","viaggio","concerto","info"],tabs=document.getElementById("tabs");
+const TABS=["programma","prenota","viaggio","concerto","gf","info"],tabs=document.getElementById("tabs");
 function showTab(n,focus){
  if(!TABS.includes(n))n="programma";
  for(const b of tabs.querySelectorAll("button")){const on=b.dataset.tab===n;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
@@ -271,6 +308,7 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const cur=TABS.indexOf(tabs.querySelector('[aria-selected="true"]').dataset.tab);showTab(TABS[(cur+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length],true)});
 window.addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
 showTab(location.hash.slice(1));
+document.getElementById("gfz").innerHTML=ZONES.map(z=>'<div class="zone"><h3>'+esc(z[0])+'</h3><ul class="food">'+z[1].map(fli).join("")+'</ul></div>').join("")+'<div class="legend"><span>'+T.c+' tutto il locale</span><span>'+T.u+' accreditato</span><span>'+T.o+' opzioni dedicate</span></div>';
 drawDays();drawTodo();
 }
 </script>
