@@ -326,7 +326,7 @@ const ART=[
 ];
 const DAYCOL=[
  [["tn","#2f4e8c",-4,8,58,92,-3,5],["cut","img/eye_t.webp",50,6,0,96,3],["cut","img/bigben.webp",22,-6,0,118,-2,"bw"],["cut","img/phonebox.webp",2,30,0,74,-5],["lb","Big Ben","#e8b83a","#191512",58,72,-5],["st","12:15|ARRIVO",74,6,22,"#191512","#e8b83a"]],
- [["bm"],["tn","#f2a7b8",58,20,46,80,4,9],["cut","img/band.webp",2,10,0,96,0],["cut","img/bus.webp",30,34,0,70,-3],["st","U2|25.06",60,-2,34,"#191512","#e8b83a"],["lb","Cancelli 17:30","#d7262b","#fff",62,76,-4]],
+ [["bm"],["tn","#f2a7b8",50,20,52,80,4,9],["cut","img/band.webp",2,22,0,82,0],["cut","img/u2.webp",28,0,0,108,0],["st","U2|25.06",60,-2,34,"#191512","#e8b83a"],["lb","Cancelli 17:30","#d7262b","#fff",62,76,-4]],
  [["tn","#2f4e8c",50,4,54,86,4,13],["pr","img/houses.jpg",4,8,46,78,-5],["pr","img/museum.jpg",50,26,44,62,4],["tape",14,4,-12],["tape",62,20,10],["lb","Portobello Rd","#d7262b","#fff",6,80,-3]],
  [["tn","#e8b83a",-2,30,46,74,-4,17],["pr","img/flowers.jpg",6,6,42,74,-6],["cut","img/towerbridge_t.webp",44,22,0,62,2],["cut","img/guards.webp",80,4,0,98,0],["tape",16,2,-8],["lb","Columbia Rd","#191512","#fff",8,80,3]],
  [["tn","#d7262b",54,0,50,100,3,19],["pr","img/theatre.jpg",4,10,52,74,-4],["cut","img/stpauls.webp",56,6,0,104,0,"bw"],["tape",20,6,-10],["lb","West End","#e8b83a","#191512",8,78,-4],["lb","Musical 19:30","#fff","#191512",62,82,3]],
@@ -336,7 +336,7 @@ const DAYCOL=[
 const PCOL={
  prenota:[["tn","#e8b83a",8,14,70,80,-4,31],["cut","img/phonebox.webp",14,4,0,96,-4],["cut","img/taxi.webp",42,46,0,52,2],["lb","Da fare","#d7262b","#fff",60,14,5]],
  viaggio:[["tn","#2f4e8c",4,18,88,74,3,37],["cut","img/bus.webp",8,6,0,92,-3],["cut","img/taxi.webp",50,44,0,52,2],["st","CIA|STN",66,-4,32,"#191512","#e8b83a"]],
- concerto:[["bm"],["tn","#d7262b",20,26,64,70,-3,41],["cut","img/band.webp",6,2,0,100,0],["pr","img/drum.jpg",50,20,34,60,6],["st","U2|25.06",64,-6,34,"#191512","#e8b83a"]],
+ concerto:[["bm"],["tn","#d7262b",20,26,64,70,-3,41],["pr","img/drum.jpg",4,24,30,56,-6],["cut","img/u2.webp",30,-2,0,108,0],["st","U2|25.06",64,-6,34,"#191512","#e8b83a"]],
  gf:[["tn","#7fd6a2",10,10,80,84,3,43],["pr","img/houses.jpg",14,6,38,82,-5],["pr","img/museum.jpg",52,22,38,60,6],["tape",24,2,-10],["lb","I'm coeliac","#191512","#fff",44,80,-3]],
  info:[["tn","#f2a7b8",6,16,84,78,-3,47],["cut","img/phonebox.webp",10,0,0,100,-3],["cut","img/guards.webp",64,0,0,100,0],["lb","999 · 112","#d7262b","#fff",30,70,4]]
 };
@@ -346,8 +346,8 @@ function renderCol(el,spec){
  el.innerHTML=(spec||[]).map(p=>{
   const k=p[0];
   if(k==="tn")return '<i class="tn" style="--tc2:'+p[1]+';left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg);clip-path:'+tornPoly(p[7])+'"></i>';
-  if(k==="cut")return '<img class="cut'+(p[7]?" "+p[7]:"")+'" src="'+p[1]+'" alt="" style="left:'+p[2]+'%;top:'+p[3]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg)">';
-  if(k==="pr")return '<img class="pr'+(p[7]?" "+p[7]:"")+'" src="'+p[1]+'" alt="" style="left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg)">';
+  if(k==="cut")return '<img onerror="this.remove()" class="cut'+(p[7]?" "+p[7]:"")+'" src="'+p[1]+'" alt="" style="left:'+p[2]+'%;top:'+p[3]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg)">';
+  if(k==="pr")return '<img onerror="this.remove()" class="pr'+(p[7]?" "+p[7]:"")+'" src="'+p[1]+'" alt="" style="left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;height:'+p[5]+'%;transform:rotate('+p[6]+'deg)">';
   if(k==="tape")return '<i class="tape" style="left:'+p[1]+'%;top:'+p[2]+'%;transform:rotate('+p[3]+'deg)"></i>';
   if(k==="lb")return '<span class="lb" style="background:'+p[2]+';color:'+p[3]+';left:'+p[4]+'%;top:'+p[5]+'%;transform:rotate('+p[6]+'deg)">'+esc(p[1])+'</span>';
   if(k==="st"){const t=p[1].split("|");return '<svg class="st" viewBox="0 0 100 100" style="left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;max-width:150px;transform:rotate(8deg)"><polygon points="'+starPts()+'" fill="'+p[5]+'"/><text x="50" y="50" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="'+(t[0].length>4?17:26)+'" fill="'+p[6]+'">'+esc(t[0])+'</text><text x="50" y="70" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#fff">'+esc(t[1]||"")+'</text></svg>'}
