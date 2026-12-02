@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Londra giugno 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel companion, warm and joyful but quick to read on the go
+   IDEA a midsummer evening on the Thames: dusk sky, skyline, and the days as stops on one line
+   PICTURE an illustrated dusk skyline (Eye, Big Ben, Shard, Tower Bridge, river) under the title and countdown
+   COLOUR dusk indigo to sunset coral sky, bus red accent, one colour per day; white panels, same scene at night
+   TYPE Outfit 700-800 display, Hanken Grotesk text
+   LAYOUT scene band with title + countdown, sticky tabs, day line + timeline, boarding-pass flights, info cards */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f4,#111220);--ink:light-dark(#1c1a2b,#f1eff8);--soft:light-dark(#6a6578,#aaa6bd);--line:light-dark(#ebe4df,#272840);--panel:light-dark(#ffffff,#1b1c2e);--red:#e3342f;--ok:light-dark(#16804a,#52d28e);--shadow:light-dark(0 1px 2px #1c1a2b14,0 1px 2px #0006)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{position:relative;color:#fff;background:linear-gradient(#2a2e7d,#5a4aa8 38%,#e9787a 78%,#ffb27a);overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#0c0f33,#2c2869 45%,#8a4a7a 82%,#c9706a)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#0c0f33,#2c2869 45%,#8a4a7a 82%,#c9706a)}}
+.hero .wrap{position:relative;z-index:2;padding-block:26px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+h1{margin:0;font:800 clamp(40px,9vw,62px)/1 Outfit,sans-serif;letter-spacing:-.03em}
+.sub{margin:6px 0 0;font-size:16px;opacity:.95}
+.count{text-align:right;align-self:flex-start;background:#ffffff26;border-radius:16px;padding:10px 16px;backdrop-filter:blur(2px)}
+.count b{display:block;font:800 clamp(28px,6vw,40px)/1 Outfit,sans-serif;white-space:nowrap}
+.count span{font-size:14px}
+.scene{display:block;width:100%;height:clamp(150px,30vw,230px);margin-top:-10px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--panel);box-shadow:var(--shadow)}
+nav a:hover,nav a:focus-visible{background:var(--red);color:#fff;outline:none}
+section{padding:30px 0 6px}
+h2{font:800 30px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;position:relative}
+.days::before{content:"";position:absolute;left:6%;right:6%;top:50%;height:4px;margin-top:-2px;background:var(--line);border-radius:2px}
+.day{position:relative;font:inherit;border:0;cursor:pointer;border-radius:16px;padding:10px 0 9px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;transition:transform .2s}
+.day b{font:800 22px/1 Outfit,sans-serif}
+.day small{font-size:13px;color:var(--soft)}
+.day.on{background:var(--c);color:#fff;transform:translateY(-3px)}
+.day.on small{color:#fff}
+.day.today::after{content:"oggi";position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.day:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.dcard{margin-top:18px;background:var(--panel);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.dtop{background:var(--c);color:#fff;padding:18px 20px}
+.dtop h3{margin:0;font:800 24px/1.1 Outfit,sans-serif;letter-spacing:-.01em}
+.dtop p{margin:4px 0 0;font-size:15px;opacity:.95}
+.tl{list-style:none;margin:0;padding:8px 20px 12px}
+.tl li{position:relative;display:grid;grid-template-columns:4.6em 1fr auto;gap:2px 14px;align-items:start;padding:12px 0 12px 22px}
+.tl li::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:3px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.tl li:first-child::before{top:20px}.tl li:last-child::before{bottom:calc(100% - 20px)}
+.tl li::after{content:"";position:absolute;left:0;top:15px;width:13px;height:13px;border-radius:50%;background:var(--panel);border:3px solid var(--c)}
+.tl li.done::after{background:var(--c)}
+.t{font:700 17px/1.4 Outfit,sans-serif;white-space:nowrap;color:var(--c)}
+.tl h4{margin:0;font-size:17px;line-height:1.3}
+.tl p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tl li.done h4{text-decoration:line-through;color:var(--soft)}
+.chk{appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--line);border-radius:9px;cursor:pointer;display:grid;place-content:center;background:var(--panel);position:relative}
+.chk::before{content:"";position:absolute;inset:-8px}
+.chk::after{content:"";width:12px;height:7px;border:3px solid transparent;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-2px)}
+.chk:checked{background:var(--ok);border-color:var(--ok)}
+.chk:checked::after{border-color:#fff}
+.chk:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:14px;background:var(--panel);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow)}
+.ring{width:56px;height:56px;flex:none}
+.prog b{font:800 22px/1 Outfit,sans-serif}
+.prog span{color:var(--soft);font-size:15px}
+.grp{margin:22px 0 8px;font:700 18px/1.2 Outfit,sans-serif}
+.todo{list-style:none;margin:0;padding:4px 18px;background:var(--panel);border-radius:18px;box-shadow:var(--shadow)}
+.todo li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo label{cursor:pointer}
+.todo strong{display:block;font-size:16px}
+.todo span{color:var(--soft);font-size:15px}
+.todo li.done strong{text-decoration:line-through;color:var(--soft)}
+.when{display:inline-block;margin-top:3px;font-size:13px;font-weight:700;color:#fff!important;background:var(--red);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.passes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.pass{position:relative;display:grid;grid-template-columns:1fr auto;background:var(--panel);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.pass .main{padding:16px 18px}
+.pass .stub{width:74px;background:var(--pc);color:#fff;display:flex;align-items:center;justify-content:center;border-left:2px dashed color-mix(in srgb,var(--panel) 70%,transparent);font:800 15px/1.1 Outfit,sans-serif;writing-mode:vertical-rl;letter-spacing:.04em}
+.pass .lbl{font-size:13px;color:var(--soft);font-weight:700}
+.route{display:flex;align-items:center;gap:10px;margin:6px 0}
+.route b{font:800 30px/1 Outfit,sans-serif}
+.route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--soft) 0 6px,transparent 6px 11px);position:relative}
+.pass p{margin:2px 0;font-size:15px}
+.k{color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border-radius:18px;padding:18px;box-shadow:var(--shadow);border-top:6px solid var(--cc,var(--red))}
+.card h3{margin:0 0 8px;font:700 19px/1.2 Outfit,sans-serif}
+.card p{margin:5px 0;font-size:15px}
+.big{font:800 28px/1.1 Outfit,sans-serif;white-space:nowrap}
+.steps{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:6px 0 6px 38px;font-size:15px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--cc,var(--red));color:#fff;font:700 14px/26px Outfit,sans-serif;text-align:center}
+.pill{display:inline-block;font-weight:700;font-size:13px;color:#fff;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.vic{background:#0098d4}.pic{background:#1c3f94}
+.note{font-size:14px;color:var(--soft);margin:22px 0 36px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.reset{font:inherit;font-size:14px;background:var(--panel);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+@media(max-width:520px){.day b{font-size:18px}.day small{font-size:12px}.day{border-radius:12px;min-height:58px}.tl{padding:6px 14px 10px}.tl li{grid-template-columns:4em 1fr auto;gap:2px 10px}.t{font-size:15px}.dtop{padding:16px}}
+@media(prefers-reduced-motion:reduce){.day{transition:none}.day.on{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div><h1>Londra</h1><p class="sub">24–30 giugno 2027 · in due · concerto il 25</p></div>
+    <div class="count" id="count"><b>—</b><span>alla partenza</span></div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</header>
+<nav><div class="wrap"><a href="#programma">Programma</a><a href="#prenota">Da prenotare</a><a href="#viaggio">Voli e hotel</a><a href="#concerto">Concerto</a><a href="#info">Info utili</a></div></nav>
+<main class="wrap">
+<section id="programma">
+  <h2>Programma</h2>
+  <div class="days" id="days" role="tablist" aria-label="Giorni del viaggio"></div>
+  <div class="dcard" id="dcard"><div class="dtop"><h3 id="dtitle"></h3><p id="dsub"></p></div><ul class="tl" id="tl"></ul></div>
+</section>
+<section id="prenota">
+  <h2>Da prenotare e fare</h2>
+  <div class="prog"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="arc" cx="28" cy="28" r="23" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="0 999"/></svg><div><b id="ptxt"></b><br><span>cose fatte</span></div></div>
+  <div id="todo"></div>
+</section>
+<section id="viaggio">
+  <h2>Voli e hotel</h2>
+  <div class="passes">
+    <div class="pass" style="--pc:#e3342f"><div class="main"><span class="lbl">Andata · gio 24 giugno · Ryanair</span><div class="route"><b>CIA</b><i></i><b>STN</b></div><p><b>10:35 → 12:15</b></p><p class="k">Check-in online gratis da 24 ore prima</p></div><div class="stub">ANDATA</div></div>
+    <div class="pass" style="--pc:#5a4aa8"><div class="main"><span class="lbl">Ritorno · mer 30 giugno · Ryanair</span><div class="route"><b>STN</b><i></i><b>CIA</b></div><p><b>18:30 → 21:55</b></p><p class="k">Uscire dall'hotel alle 15:00</p></div><div class="stub">RITORNO</div></div>
+  </div>
+  <div class="cards">
+    <div class="card" style="--cc:#1c3f94"><h3>Tavistock Hotel</h3><p>48–55 Tavistock Square, Bloomsbury, WC1H 9EU</p><p><span class="k">Check-in</span> dalle 14:00 · <span class="k">check-out</span> entro le 11:00</p><p>Russell Square <span class="pill pic">Piccadilly</span> 5 min<br>Euston <span class="pill vic">Victoria</span> 8 min</p><p class="k">Niente aria condizionata: chiedete un ventilatore</p></div>
+    <div class="card" style="--cc:#e9787a"><h3>Bagagli</h3><p>Uno zaino a testa, max <b>40 × 30 × 20 cm</b></p><p>Un trolley in due, max <b>10 kg</b> e 55 × 40 × 20 cm</p><p class="k">Pesatelo anche al ritorno, souvenir compresi</p></div>
+    <div class="card" style="--cc:#0098d4"><h3>Stansted ↔ hotel, circa 1 h 15</h3><ol class="steps"><li><b>Stansted Express</b> fino a <b>Tottenham Hale</b>, ~35 min. Biglietto online, niente contactless ai tornelli</li><li><span class="pill vic">Victoria</span> verso Brixton fino a <b>Euston</b>, 5 fermate</li><li>A piedi fino all'hotel, 8 min</li></ol><p class="k">Al ritorno al contrario: in aeroporto per le 16:15–16:30</p></div>
+  </div>
+</section>
+<section id="concerto">
+  <h2>Concerto · ven 25 giugno</h2>
+  <div class="cards">
+    <div class="card" style="--cc:#0098d4"><h3>Andata</h3><ol class="steps"><li>A piedi fino a <b>Euston</b>, 8 min</li><li><span class="pill vic">Victoria</span> direzione <b>Walthamstow Central</b>, scendete a <b>Tottenham Hale</b>, 5 fermate</li><li>A piedi fino al Tottenham Hotspur Stadium, 20–25 min</li></ol></div>
+    <div class="card" style="--cc:#5a4aa8"><h3>Ritorno</h3><p>Stesso percorso al contrario fino a Euston.</p><p>Se Tottenham Hale è troppo affollata, prendete la stessa linea a <b>Seven Sisters</b>.</p><p class="k">Qualche giorno prima controllate su TfL chiusure o lavori.</p></div>
+  </div>
+</section>
+<section id="info">
+  <h2>Info utili</h2>
+  <div class="cards">
+    <div class="card" style="--cc:#e3342f"><h3>Emergenze</h3><p class="big">999 · 112</p><p>Polizia, ambulanza, vigili del fuoco</p><p><b>111</b> per assistenza medica non urgente</p></div>
+    <div class="card" style="--cc:#f0a04b"><h3>Pratiche</h3><p>Londra è <b>un'ora indietro</b> rispetto all'Italia</p><p>Sterline (£), si paga quasi ovunque con carta</p><p>Prese di tipo <b>G</b>: serve l'adattatore</p></div>
+    <div class="card" style="--cc:#0098d4"><h3>Metro e bus</h3><p>Toccate carta o telefono all'entrata e all'uscita, sempre con la stessa carta: c'è un tetto di spesa giornaliero.</p><p>Una carta diversa per ciascuna.</p></div>
+    <div class="card" style="--cc:#16804a"><h3>Documenti</h3><p>Passaporto valido + <b>ETA</b> approvata per entrambe</p><p>Carte d'imbarco Ryanair sul telefono</p></div>
+  </div>
+  <p class="note"><span>Le spunte restano salvate su questo telefono o computer.</span><button class="reset" id="reset" type="button">Azzera le spunte</button></p>
+</section>
+</main>
+<script>
+{
+const DAYS=[
+ {d:"2027-06-24",n:"Gio",c:"#e3342f",t:"Arrivo e primo giro",s:"Bloomsbury → Westminster → South Bank",i:[["12:15","Atterraggio a Stansted","Stansted Express per Tottenham Hale, poi linea Victoria fino a Euston"],["14:30","Check-in al Tavistock","Lasciate i bagagli e ripartite"],["16:00","Covent Garden","Circa 20 minuti a piedi dall'hotel"],["17:30","Trafalgar Square","National Gallery gratuita"],["18:30","Westminster e Big Ben","A piedi lungo Whitehall"],["Sera","South Bank e London Eye","Tramonto verso le 21:20"]]},
+ {d:"2027-06-25",n:"Ven",c:"#7b4fc9",t:"Camden e concerto",s:"Giornata leggera prima dello stadio",i:[["10:00","Camden Market","Linea Northern da Euston, 2 fermate"],["13:00","Primrose Hill","Vista sullo skyline, poi riposo in hotel"],["Pom.","Partenza per lo stadio","Linea Victoria da Euston a Tottenham Hale"],["Sera","Concerto al Tottenham Hotspur Stadium","Ritorno con la linea Victoria fino a Euston"]]},
+ {d:"2027-06-26",n:"Sab",c:"#0f8a6a",t:"Notting Hill e Kensington",s:"Mercato del sabato e musei gratuiti",i:[["Mattina","Portobello Road Market","Il sabato c'è il mercato completo"],["12:30","Hyde Park e Kensington Gardens","Picnic o passeggiata"],["15:00","Natural History Museum o V&A","Gratuiti, linea Piccadilly diretta per Russell Square"],["17:30","Harrods","Food Hall, sempre sulla Piccadilly"]]},
+ {d:"2027-06-27",n:"Dom",c:"#d9662b",t:"East London e Torre",s:"Mercati della domenica",i:[["9:00","Columbia Road Flower Market","Solo la domenica, meglio presto"],["12:00","Brick Lane e Shoreditch","Street art, mercati e bagel"],["14:30","Torre di Londra","Gioielli della Corona"],["17:30","Tower Bridge","Attraversatelo a piedi"],["Sera","Sky Garden","Gratuito su prenotazione"]]},
+ {d:"2027-06-28",n:"Lun",c:"#1c3f94",t:"Città, Abbey e musical",s:"St Paul's → Bankside → Westminster",i:[["9:00","St Paul's Cathedral","Salite sulla cupola appena apre"],["10:30","Millennium Bridge e Tate Modern","Vista dal decimo piano"],["13:00","Borough Market","Pranzo, 10 minuti a piedi lungo il fiume"],["15:00","Westminster Abbey","Controllate l'orario dell'ultimo ingresso"],["17:00","St James's Park e Buckingham Palace","Passeggiata fino al palazzo"],["19:30","Musical nel West End","Spettacolo serale"]]},
+ {d:"2027-06-29",n:"Mar",c:"#4f7d2a",t:"Stonehenge",s:"Gita in giornata via Salisbury",i:[["8:30","Treno Waterloo → Salisbury","Linea Northern da Euston a Waterloo, poi circa 1 ora e mezza"],["10:15","Stonehenge Tour bus","Dalla stazione di Salisbury, circa 33 minuti"],["11:00","Stonehenge","Ingresso a orario prenotato"],["15:00","Cattedrale di Salisbury","Custodisce una copia originale della Magna Carta"],["Sera","Rientro a Londra","Treno Salisbury → Waterloo"]]},
+ {d:"2027-06-30",n:"Mer",c:"#c2407a",t:"Ultima mattina e partenza",s:"Volo alle 18:30 da Stansted",i:[["10:00","Check-out e trolley in deposito","Chiedete all'hotel di tenervi il bagaglio"],["10:30","British Museum","10 minuti a piedi, gratuito"],["13:00","Pranzo a Bloomsbury",""],["15:00","Partenza per Stansted","Euston, linea Victoria, Tottenham Hale, Stansted Express"]]}
+];
+const TODO=[
+ ["Trasporti",[["sx","Stansted Express 24 e 30 giugno","Dal sito ufficiale, biglietti anticipati","dal 2 gennaio"],["sal","Treno Waterloo ↔ Salisbury, 29 giugno","Prima si prenota, meno si paga","appena in vendita"],["bus","Stonehenge Tour bus","Da Salisbury, per il 29","con il treno"]]],
+ ["Ingressi",[["sth","Stonehenge, ingresso verso le 11:00","Sito di English Heritage, prenotando prima si risparmia","in primavera"],["sky","Sky Garden, domenica 27 sera","Gratuito ma si esaurisce","qualche settimana prima"],["mus","Musical, lunedì 28","Scegliete lo spettacolo e prenotate presto","presto"],["tow","Torre di Londra, domenica 27","Online si salta la coda",""],["eye","London Eye, giovedì 24 sera","Fascia del tramonto",""],["abb","Westminster Abbey, lunedì 28","Online si salta la coda",""],["stp","St Paul's, lunedì 28","Facoltativo online",""]]],
+ ["Documenti e altro",[["eta1","ETA Regno Unito, persona 1","Con il passaporto","qualche settimana prima"],["eta2","ETA Regno Unito, persona 2","Con il passaporto","qualche settimana prima"],["con","Biglietti del concerto","Verificate che siano sul telefono",""],["ci1","Check-in online Ryanair andata","Gratis da 24 ore prima","23 giugno"],["ci2","Check-in online Ryanair ritorno","Gratis da 24 ore prima","29 giugno"],["col","Chiedere all'hotel: colazione e deposito trolley","E un ventilatore in camera",""],["ada","Adattatore per prese tipo G","",""],["pes","Pesare il trolley","Massimo 10 kg",""]]]
+];
+/* scene */
+const sc=document.getElementById("scene");
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let far="",near="";
+for(let x=-10;x<820;){const w=18+rnd()*34,h=30+rnd()*55;far+=`<rect x="${x.toFixed(0)}" y="${(175-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="2"/>`;x+=w+2}
+for(let x=-10;x<820;){const w=22+rnd()*40,h=16+rnd()*36;near+=`<rect x="${x.toFixed(0)}" y="${(180-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;x+=w+1}
+let spokes="";for(let a=0;a<360;a+=20){const r=a*Math.PI/180;spokes+=`<line x1="220" y1="98" x2="${(220+58*Math.cos(r)).toFixed(1)}" y2="${(98+58*Math.sin(r)).toFixed(1)}"/>`}
+let pods="";for(let a=0;a<360;a+=30){const r=a*Math.PI/180;pods+=`<circle cx="${(220+60*Math.cos(r)).toFixed(1)}" cy="${(98+60*Math.sin(r)).toFixed(1)}" r="3.2"/>`}
+let rip="";for(let k=0;k<26;k++){const x=rnd()*800,y=192+rnd()*24,w=10+rnd()*28;rip+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="2" rx="1"/>`}
+sc.innerHTML=`<defs><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f6e"/><stop offset="1" stop-color="#1e1a44"/></linearGradient></defs>
+<circle cx="640" cy="120" r="34" fill="#ffd6a0" opacity=".85"/>
+<g fill="#8a6fb8" opacity=".55">${far}</g>
+<g fill="none" stroke="#3a2f6a" stroke-width="1.4">${spokes}<circle cx="220" cy="98" r="60" stroke-width="4"/></g>
+<g fill="#3a2f6a">${pods}<path d="M220 98 L196 180 H204 L220 112 L236 180 H244Z"/></g>
+<path d="M520 180 L548 40 L552 40 L585 180Z" fill="#4a3c80"/><path d="M550 40 L585 180 H566Z" fill="#3a2f6a"/>
+<g fill="#2e2558"><rect x="96" y="70" width="26" height="110"/><rect x="92" y="66" width="34" height="8"/><path d="M96 66 L109 30 L122 66Z"/><rect x="107" y="20" width="4" height="14"/></g>
+<circle cx="109" cy="86" r="8" fill="#ffd6a0"/><path d="M109 86 V81 M109 86 H113" stroke="#2e2558" stroke-width="1.6"/>
+<g fill="#2e2558"><rect x="330" y="92" width="26" height="88"/><path d="M326 92 L343 62 L360 92Z"/><rect x="420" y="92" width="26" height="88"/><path d="M416 92 L433 62 L450 92Z"/><rect x="356" y="104" width="64" height="8"/><rect x="300" y="150" width="176" height="7"/></g>
+<path d="M356 150 Q388 128 420 150" fill="none" stroke="#2e2558" stroke-width="4"/>
+<g fill="#271f4d">${near}</g>
+<rect x="0" y="180" width="800" height="40" fill="url(#riv)"/>
+<g fill="#ffd6a0" opacity=".45">${rip}</g>
+<g><rect x="660" y="168" width="44" height="20" rx="4" fill="#e3342f"/><rect x="664" y="172" width="36" height="5" rx="1" fill="#ffd6a0"/><circle cx="670" cy="189" r="3.5" fill="#1e1a44"/><circle cx="696" cy="189" r="3.5" fill="#1e1a44"/></g>`;
+/* app */
+const KEY="londra27-v1";let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ti=DAYS.findIndex(x=>pd(x.d).getTime()===today.getTime());
+let sel=ti>=0?ti:0;
+const diff=Math.round((pd(DAYS[0].d)-today)/864e5),cnt=document.getElementById("count");
+cnt.innerHTML=ti>=0?"<b>Giorno "+(ti+1)+" di 7</b><span>buon viaggio!</span>":diff>0?"<b>"+diff+" giorni</b><span>alla partenza</span>":"<b>Fatto!</b><span>bentornate</span>";
+const days=document.getElementById("days"),dcard=document.getElementById("dcard"),tl=document.getElementById("tl");
+function drawDays(){
+ days.innerHTML=DAYS.map((x,k)=>'<button class="day'+(k===sel?" on":"")+(k===ti?" today":"")+'" style="--c:'+x.c+'" role="tab" aria-selected="'+(k===sel)+'" data-k="'+k+'" id="day'+k+'"><b>'+Number(x.d.slice(8))+'</b><small>'+x.n+'</small></button>').join("");
+ const x=DAYS[sel];dcard.style.setProperty("--c",x.c);
+ document.getElementById("dtitle").textContent=x.n+" "+Number(x.d.slice(8))+" giugno · "+x.t;
+ document.getElementById("dsub").textContent=x.s;
+ tl.innerHTML=x.i.map((r,j)=>{const id="d"+sel+"-"+j,on=!!st[id];return '<li class="'+(on?"done":"")+'"><span class="t">'+esc(r[0])+'</span><div><h4>'+esc(r[1])+'</h4>'+(r[2]?'<p>'+esc(r[2])+'</p>':"")+'</div><input type="checkbox" class="chk" id="'+id+'" aria-label="Fatto: '+esc(r[1])+'"'+(on?" checked":"")+'></li>'}).join("");
+}
+function drawTodo(){
+ let all=0,done=0;
+ document.getElementById("todo").innerHTML=TODO.map(g=>'<p class="grp">'+esc(g[0])+'</p><ul class="todo">'+g[1].map(r=>{const id="t-"+r[0],on=!!st[id];all++;if(on)done++;return '<li class="'+(on?"done":"")+'"><input type="checkbox" class="chk" id="'+id+'"'+(on?" checked":"")+'><label for="'+id+'"><strong>'+esc(r[1])+'</strong>'+(r[2]?'<span>'+esc(r[2])+'</span><br>':"")+(r[3]?'<span class="when">'+esc(r[3])+'</span>':"")+'</label></li>'}).join("")+'</ul>').join("");
+ const L=2*Math.PI*23;document.getElementById("arc").setAttribute("stroke-dasharray",(all?done/all*L:0).toFixed(1)+" 999");
+ document.getElementById("ptxt").textContent=done+" di "+all;
+}
+days.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;sel=+b.dataset.k;drawDays();document.getElementById("day"+sel).focus()});
+days.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;sel=(sel+(e.key==="ArrowRight"?1:6))%7;drawDays();document.getElementById("day"+sel).focus()});
+document.addEventListener("change",e=>{const c=e.target;if(!c.classList.contains("chk"))return;if(c.checked)st[c.id]=1;else delete st[c.id];save();if(c.id.startsWith("t-"))drawTodo();else drawDays()});
+document.getElementById("reset").addEventListener("click",function(){if(this.dataset.sure){st={};save();drawDays();drawTodo();this.textContent="Azzera le spunte";delete this.dataset.sure}else{this.dataset.sure=1;this.textContent="Tocca di nuovo per confermare"}});
+drawDays();drawTodo();
+}
+</script>
+</body>
+</html>
