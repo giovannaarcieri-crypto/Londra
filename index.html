@@ -50,6 +50,9 @@ h2{font:900 clamp(32px,6vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.04e
 .tix{position:relative;background:var(--c);color:var(--tc,#fff);border-radius:28px;padding:22px 22px 26px;margin-top:6px;overflow:hidden}
 .tix::before,.tix::after{content:"";position:absolute;bottom:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
 .tix::before{left:-14px}.tix::after{right:-14px}
+.tix{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center}
+.dart{width:150px;height:122px;display:block;margin:-10px -6px -14px 0}
+@media(max-width:430px){.tix{grid-template-columns:minmax(0,1fr) 112px}.dart{width:112px;height:92px}}
 .tlab{font-size:13px;font-weight:700;opacity:.85}
 .tix h3{margin:6px 0 4px;font:900 clamp(28px,6vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em}
 .tix p{margin:0;font-size:16px;opacity:.92}
@@ -132,7 +135,7 @@ h2{font:900 clamp(32px,6vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.04e
 <section id="p-programma" class="panel" role="tabpanel">
   <div class="days" id="days" role="tablist" aria-label="Giorni del viaggio"></div>
   <div id="dcard">
-    <div class="tix"><span class="tlab" id="dlab"></span><h3 id="dtitle"></h3><p id="dsub"></p></div>
+    <div class="tix"><div class="ttxt"><span class="tlab" id="dlab"></span><h3 id="dtitle"></h3><p id="dsub"></p></div><svg class="dart" id="dart" viewBox="0 0 160 130" aria-hidden="true"></svg></div>
     <div class="tbody"><p class="blk">Da avere pronto</p><ul class="ready" id="ready"></ul><p class="blk">Cosa fare</p><ul class="tl" id="tl"></ul></div>
   </div>
 </section>
@@ -210,6 +213,20 @@ document.getElementById("collage").innerHTML=`<defs><filter id="sh" x="-20%" y="
 <circle cx="250" cy="150" r="130" fill="#ffd329" opacity=".9"/>
 <g transform="translate(330 70)">${stamp}</g>
 ${S(214,142,4,ben)}${S(92,120,-10,box)}${S(95,212,-7,tick)}${S(300,170,7,post)}${S(240,250,-3,bus)}${S(370,256,9,tea)}${S(388,150,14,umb)}${S(100,290,4,cab)}`;
+
+const W='stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"';
+const g=(x,y,r,s,inner)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" filter="url(#dsh)"><g ${W}>${inner}</g></g>`;
+const lbl=(x,y,r,t,bg,fg,fs)=>{const w=t.length*fs*.56+16;return `<g transform="translate(${x} ${y}) rotate(${r})" filter="url(#dsh)"><rect x="${-w/2}" y="${-fs*.9}" width="${w}" height="${fs*1.8}" rx="4" fill="${bg}" stroke="#fff" stroke-width="4" paint-order="stroke"/><text text-anchor="middle" y="${fs*.36}" font-family="Inter Tight,sans-serif" font-weight="900" font-size="${fs}" fill="${fg}">${t}</text></g>`};
+const ART=[
+ ()=>g(52,70,-6,.62,ben)+`<g transform="translate(112 58)" filter="url(#dsh)"><circle r="34" fill="none" stroke="#fff" stroke-width="9"/><circle r="34" fill="none" stroke="#0d0b12" stroke-width="3.5"/>${[0,45,90,135].map(a=>`<line x1="${-34*Math.cos(a*Math.PI/180)}" y1="${-34*Math.sin(a*Math.PI/180)}" x2="${34*Math.cos(a*Math.PI/180)}" y2="${34*Math.sin(a*Math.PI/180)}" stroke="#0d0b12" stroke-width="1.6"/>`).join("")}<path d="M0 0 L-12 44 H12Z" fill="#0d0b12"/></g>`+lbl(108,112,4,"BIG BEN","#ffd329","#0d0b12",11),
+ ()=>`<g filter="url(#dsh)"><path d="M30 0 L64 130 H-6Z" fill="#fff" opacity=".22"/><path d="M130 0 L166 130 H96Z" fill="#fff" opacity=".22"/></g>`+g(50,64,-24,.72,`<path d="M-8 -60 H8 V4 H-8Z" fill="#3b2a1e"/><rect x="-11" y="-72" width="22" height="16" rx="3" fill="#0d0b12"/><path d="M-26 6 Q-34 22 -24 38 Q-12 52 0 46 Q12 52 24 38 Q34 22 26 6 Q18 -4 10 4 Q0 -2 -10 4 Q-18 -4 -26 6Z" fill="#e1251b"/><circle cx="0" cy="22" r="7" fill="#0d0b12" stroke-width="0"/>`)+lbl(104,40,6,"U2","#0d0b12","#fff",26)+lbl(96,82,-4,"THE GREATEST","#fff","#0d0b12",10.5)+lbl(104,104,3,"SHOW ON EARTH","#e1251b","#fff",10.5),
+ ()=>`<g filter="url(#dsh)" stroke="#fff" stroke-width="4" paint-order="stroke">${["#f6a5c0","#8fd3e8","#ffd329","#b7e27a","#e1251b"].map((c,i)=>`<g transform="translate(${8+i*29} ${40+(i%2)*6})"><rect width="29" height="70" fill="${c}"/><path d="M0 0 L14.5 -14 L29 0Z" fill="${c}"/><rect x="9" y="44" width="11" height="26" fill="#0d0b12" stroke-width="0"/><rect x="5" y="12" width="8" height="12" fill="#fff" stroke-width="0"/><rect x="16" y="12" width="8" height="12" fill="#fff" stroke-width="0"/></g>`).join("")}</g>`+lbl(80,122,-3,"PORTOBELLO RD","#fff","#0d0b12",10.5),
+ ()=>g(60,72,-4,.55,`<rect x="-62" y="-60" width="22" height="100" fill="#cdb98f"/><path d="M-66 -60 L-51 -84 L-36 -60Z" fill="#0a2a9e"/><rect x="40" y="-60" width="22" height="100" fill="#cdb98f"/><path d="M36 -60 L51 -84 L66 -60Z" fill="#0a2a9e"/><rect x="-40" y="-40" width="80" height="8" fill="#0a2a9e"/><path d="M-110 20 H-62 M62 20 H110" stroke="#0a2a9e" stroke-width="7"/><path d="M-40 20 Q0 2 40 20" fill="none" stroke="#0a2a9e" stroke-width="6"/>`)+g(122,52,10,.8,`<path d="M-26 14 L-30 -14 L-14 0 L0 -20 L14 0 L30 -14 L26 14Z" fill="#ffd329"/><rect x="-26" y="12" width="52" height="9" rx="2" fill="#e1251b"/><circle cx="0" cy="-20" r="4" fill="#e1251b"/>`)+g(122,104,-8,.9,`${[[-10,-6,"#e1251b"],[8,-10,"#f6a5c0"],[0,6,"#ffd329"],[14,6,"#e1251b"]].map(f=>`<circle cx="${f[0]}" cy="${f[1]}" r="9" fill="${f[2]}"/>`).join("")}<path d="M0 14 V30" stroke="#2f7a3a" stroke-width="4"/>`),
+ ()=>g(56,74,-4,.85,`<path d="M-40 40 V0 H40 V40Z" fill="#e6dcc8"/><path d="M-30 0 Q-30 -40 0 -42 Q30 -40 30 0Z" fill="#9aa6a0"/><rect x="-3" y="-60" width="6" height="20" fill="#9aa6a0"/><circle cy="-62" r="5" fill="#ffd329"/><g fill="#0d0b12" stroke-width="0">${[-28,-14,0,14,28].map(x=>`<rect x="${x-3}" y="12" width="6" height="22"/>`).join("")}</g>`)+g(118,58,12,.85,`<path d="M-26 -22 Q0 -30 26 -22 Q28 10 0 24 Q-28 10 -26 -22Z" fill="#fff"/><circle cx="-10" cy="-6" r="4" fill="#0d0b12" stroke-width="0"/><circle cx="10" cy="-6" r="4" fill="#0d0b12" stroke-width="0"/><path d="M-10 8 Q0 16 10 8" fill="none" stroke="#0d0b12" stroke-width="3"/>`)+lbl(112,108,-5,"WEST END","#e1251b","#fff",12),
+ ()=>g(80,74,0,1,`<g fill="#a9a39a"><rect x="-62" y="-26" width="18" height="52"/><rect x="-34" y="-26" width="18" height="52"/><rect x="-66" y="-36" width="54" height="12"/><rect x="2" y="-30" width="18" height="56"/><rect x="30" y="-30" width="18" height="56"/><rect x="-2" y="-40" width="54" height="12"/><rect x="58" y="-8" width="14" height="34"/></g><rect x="-80" y="26" width="160" height="6" rx="3" fill="#6f9a4a"/>`)+lbl(80,120,-3,"STONEHENGE","#ffd329","#0d0b12",12),
+ ()=>g(54,66,-18,.9,`<path d="M-44 0 Q-44 -8 -30 -8 H34 Q50 -8 52 0 Q50 8 34 8 H-30 Q-44 8 -44 0Z" fill="#fff"/><path d="M-4 -8 L-22 -34 H-12 L14 -8Z M-4 8 L-22 34 H-12 L14 8Z" fill="#0a2a9e"/><path d="M-38 -8 L-46 -22 H-38 L-28 -8Z" fill="#e1251b"/>`)+g(118,72,8,.8,`<path d="M-14 -40 H14 V-32 Q24 -26 24 -4 Q24 28 0 40 Q-24 28 -24 -4 Q-24 -26 -14 -32Z" fill="#d9662b"/><path d="M-22 -4 H22 M-20 12 H20" stroke="#0d0b12" stroke-width="3"/><path d="M-24 -18 Q-36 -12 -26 4 M24 -18 Q36 -12 26 4" fill="none" stroke="#d9662b" stroke-width="5"/>`)+lbl(84,118,3,"CIAO LONDRA","#0d0b12","#fff",11)
+];
+const dart=document.getElementById("dart");
 /* app */
 const KEY="londra27-v1";let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
@@ -225,7 +242,7 @@ for(const b of document.querySelectorAll("[data-bars]")){let h="",q=11;for(let k
 const days=document.getElementById("days"),tl=document.getElementById("tl"),tix=document.querySelector(".tix");
 function drawDays(){
  days.innerHTML=DAYS.map((x,k)=>'<button class="day'+(k===sel?" on":"")+(k===ti?" today":"")+'" role="tab" aria-selected="'+(k===sel)+'" data-k="'+k+'" id="day'+k+'"><small>'+x.n+'</small><b>'+Number(x.d.slice(8))+'</b></button>').join("");
- const x=DAYS[sel];tix.style.setProperty("--c",x.c);tix.style.setProperty("--tc",x.tc||"#fff");
+ const x=DAYS[sel];tix.style.setProperty("--c",x.c);tix.style.setProperty("--tc",x.tc||"#fff");dart.innerHTML='<defs><filter id="dsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter></defs>'+ART[sel]();
  document.getElementById("dlab").textContent="Giorno "+(sel+1)+" di 7 · "+x.n+" "+Number(x.d.slice(8))+" giugno";
  document.getElementById("dtitle").textContent=x.t;
  document.getElementById("dsub").textContent=x.s;
