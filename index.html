@@ -151,6 +151,7 @@ h2{font:800 30px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 </section>
 <section id="concerto" class="panel" role="tabpanel" hidden>
   <h2>Concerto · ven 25 giugno</h2>
+  <div class="passes"><div class="pass" style="--pc:#7b4fc9"><div class="main"><span class="lbl">Tottenham Hotspur Stadium</span><p class="big" style="margin:6px 0">Cancelli 17:30</p><p>Partenza dall'hotel alle <b>16:15</b>, arrivo allo stadio verso le 17:15</p></div><div class="stub">CONCERTO</div></div></div>
   <div class="cards">
     <div class="card" style="--cc:#0098d4"><h3>Andata</h3><ol class="steps"><li>A piedi fino a <b>Euston</b>, 8 min</li><li><span class="pill vic">Victoria</span> direzione <b>Walthamstow Central</b>, scendete a <b>Tottenham Hale</b>, 5 fermate</li><li>A piedi fino al Tottenham Hotspur Stadium, 20–25 min</li></ol></div>
     <div class="card" style="--cc:#5a4aa8"><h3>Ritorno</h3><p>Stesso percorso al contrario fino a Euston.</p><p>Se Tottenham Hale è troppo affollata, prendete la stessa linea a <b>Seven Sisters</b>.</p><p class="k">Qualche giorno prima controllate su TfL chiusure o lavori.</p></div>
@@ -171,7 +172,7 @@ h2{font:800 30px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 {
 const DAYS=[
  {d:"2027-06-24",n:"Gio",c:"#e3342f",t:"Arrivo e primo giro",s:"Bloomsbury → Westminster → South Bank",i:[["12:15","Atterraggio a Stansted","Stansted Express per Tottenham Hale, poi linea Victoria fino a Euston"],["14:30","Check-in al Tavistock","Lasciate i bagagli e ripartite"],["16:00","Covent Garden","Circa 20 minuti a piedi dall'hotel"],["17:30","Trafalgar Square","National Gallery gratuita"],["18:30","Westminster e Big Ben","A piedi lungo Whitehall"],["Sera","South Bank e London Eye","Tramonto verso le 21:20"]]},
- {d:"2027-06-25",n:"Ven",c:"#7b4fc9",t:"Camden e concerto",s:"Giornata leggera prima dello stadio",i:[["10:00","Camden Market","Linea Northern da Euston, 2 fermate"],["13:00","Primrose Hill","Vista sullo skyline, poi riposo in hotel"],["Pom.","Partenza per lo stadio","Linea Victoria da Euston a Tottenham Hale"],["Sera","Concerto al Tottenham Hotspur Stadium","Ritorno con la linea Victoria fino a Euston"]]},
+ {d:"2027-06-25",n:"Ven",c:"#7b4fc9",t:"Camden e concerto",s:"Mattina a Camden, cancelli alle 17:30",i:[["9:30","Camden Market","Linea Northern da Euston, 2 fermate: andate presto, apre verso le 10"],["12:00","Primrose Hill","Vista sullo skyline e pranzo leggero"],["13:30","Riposo in hotel","Doccia, cambio e telefono in carica"],["16:15","Partenza per lo stadio","A piedi a Euston, linea Victoria fino a Tottenham Hale, poi 20–25 min a piedi"],["17:30","Apertura cancelli","Tottenham Hotspur Stadium"],["Sera","Concerto","Ritorno con la linea Victoria fino a Euston"]]},
  {d:"2027-06-26",n:"Sab",c:"#0f8a6a",t:"Notting Hill e Kensington",s:"Mercato del sabato e musei gratuiti",i:[["Mattina","Portobello Road Market","Il sabato c'è il mercato completo"],["12:30","Hyde Park e Kensington Gardens","Picnic o passeggiata"],["15:00","Natural History Museum o V&A","Gratuiti, linea Piccadilly diretta per Russell Square"],["17:30","Harrods","Food Hall, sempre sulla Piccadilly"]]},
  {d:"2027-06-27",n:"Dom",c:"#d9662b",t:"East London e Torre",s:"Mercati della domenica",i:[["9:00","Columbia Road Flower Market","Solo la domenica, meglio presto"],["12:00","Brick Lane e Shoreditch","Street art, mercati e bagel"],["14:30","Torre di Londra","Gioielli della Corona"],["17:30","Tower Bridge","Attraversatelo a piedi"],["Sera","Sky Garden","Gratuito su prenotazione"]]},
  {d:"2027-06-28",n:"Lun",c:"#1c3f94",t:"Città, Abbey e musical",s:"St Paul's → Bankside → Westminster",i:[["9:00","St Paul's Cathedral","Salite sulla cupola appena apre"],["10:30","Millennium Bridge e Tate Modern","Vista dal decimo piano"],["13:00","Borough Market","Pranzo, 10 minuti a piedi lungo il fiume"],["15:00","Westminster Abbey","Controllate l'orario dell'ultimo ingresso"],["17:00","St James's Park e Buckingham Palace","Passeggiata fino al palazzo"],["19:30","Musical nel West End","Spettacolo serale"]]},
@@ -180,7 +181,7 @@ const DAYS=[
 ];
 const READY=[
  ["Passaporto e ETA approvata","Carta d'imbarco di andata sul telefono","Biglietti Stansted Express","Carta contactless per la metro","Prenotazione London Eye"],
- ["Biglietti del concerto sul telefono","Telefono carico e power bank","Carta contactless per la metro"],
+ ["Biglietti del concerto sul telefono","Telefono carico e power bank","Carta contactless per la metro","Borsa piccola: controllate le regole dello stadio"],
  ["Carta contactless per la metro","Qualcosa per il picnic a Hyde Park"],
  ["Biglietti Torre di Londra","Prenotazione Sky Garden","Carta contactless per la metro"],
  ["Biglietti St Paul's","Biglietti Westminster Abbey","Biglietti del musical"],
