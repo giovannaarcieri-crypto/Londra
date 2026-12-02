@@ -60,7 +60,7 @@ nav button span{position:relative;z-index:1}
 nav button[aria-selected=true]{color:#fff}
 nav button[aria-selected=true]::before{content:"";position:absolute;inset:0 -2px;background:var(--red);clip-path:polygon(2% 12%,14% 4%,31% 10%,47% 2%,66% 9%,82% 3%,98% 10%,95% 34%,100% 58%,96% 88%,80% 96%,61% 90%,44% 98%,26% 91%,9% 97%,3% 74%,0 46%);transform:rotate(-2deg)}
 nav button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.headline{position:relative;margin:6px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;z-index:1}
+.headline{position:relative;margin:clamp(26px,6vw,44px) 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;z-index:1}
 .headline .l1{font-size:clamp(92px,27vw,200px);line-height:.86}
 .headline .ser{font:italic 400 clamp(30px,7.4vw,58px)/1 "Instrument Serif",Georgia,serif;text-transform:none;margin:2px 0 4px}
 .headline .l3{font-size:clamp(34px,8vw,64px);line-height:.95}
@@ -213,9 +213,9 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
       <img src="img/towerbridge_t.webp" alt="" style="right:12%;bottom:36%;height:26%">
       <img src="img/guards.webp" alt="" style="left:-2%;bottom:0;height:52%">
       <img src="img/phonebox.webp" alt="" style="left:16%;bottom:3%;height:46%">
-      <img src="img/bus.webp" alt="" style="left:34%;bottom:0;height:44%">
       <img src="img/taxi.webp" alt="" style="right:17%;bottom:0;height:27%">
       <img src="img/band.webp" alt="" style="right:-2%;bottom:2%;height:54%">
+      <img src="img/bus.webp" alt="" style="left:30%;bottom:-2%;height:56%;z-index:3">
       <svg class="burst" viewBox="0 0 100 100" style="left:63%;top:0;width:26%;transform:rotate(8deg)" aria-label="U2, 25 giugno, Tottenham"><polygon id="star" fill="#191512"/><text x="50" y="47" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="25" fill="#fff">U2</text><text x="50" y="68" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="17" fill="#e8b83a">25.06</text><text x="50" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="6.5" fill="#fff" letter-spacing=".6">TOTTENHAM</text></svg>
     </div>
     <div class="next" id="next"></div>
