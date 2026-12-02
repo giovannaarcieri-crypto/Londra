@@ -392,9 +392,9 @@ let sel=ti>=0?ti:0;
 const diff=Math.round((pd(DAYS[0].d)-today)/864e5);
 document.getElementById("count").textContent=ti>=0?"Giorno "+(ti+1)+" di 7":diff>0?"Mancano "+diff+" giorni":"Bentornate!";
 {const nx=document.getElementById("next");
- if(ti>=0){const it=DAYS[ti].i;nx.innerHTML='<div><span class="lab">Oggi · '+esc(DAYS[ti].n+" "+Number(DAYS[ti].d.slice(8)))+' giugno</span><b class="disp">'+esc(DAYS[ti].t)+'</b><p>'+esc(it[0][0]+" · "+it[0][1])+'</p></div><div class="big disp">'+(ti+1)+'/7<small>giorno</small></div>'}
- else if(diff>0)nx.innerHTML='<div><span class="lab">Si parte · gio 24 giugno</span><b class="disp">CIA 10:35 → STN 12:15</b><p>Ryanair · poi Stansted Express e linea Victoria</p></div><div class="big disp">'+diff+'<small>giorni</small></div>';
- else nx.innerHTML='<div><span class="lab">Viaggio concluso</span><b class="disp">Bentornate!</b><p>Alla prossima, Londra.</p></div><div class="big disp">7/7<small>giorni</small></div>';}
+ if(ti>=0){const it=DAYS[ti].i;nx.innerHTML='<div><span class="lab">Oggi · '+esc(DAYS[ti].n+" "+Number(DAYS[ti].d.slice(8)))+' giugno</span><b class="disp">'+esc(DAYS[ti].t)+'</b><p>'+esc(it[0][0]+" · "+it[0][1])+'</p></div>'}
+ else if(diff>0)nx.innerHTML='<div><span class="lab">Si parte · gio 24 giugno</span><b class="disp">CIA 10:35 → STN 12:15</b><p>Ryanair · poi Stansted Express e linea Victoria</p></div>';
+ else nx.innerHTML='<div><span class="lab">Viaggio concluso</span><b class="disp">Bentornate!</b><p>Alla prossima, Londra.</p></div>';}
 {const st2=[];for(let k=0;k<28;k++){const r=k%2?36:50,a=k*Math.PI/14-Math.PI/2;st2.push((50+r*Math.cos(a)).toFixed(1)+","+(50+r*Math.sin(a)).toFixed(1))}const sp=document.getElementById("star");if(sp)sp.setAttribute("points",st2.join(" "))}
 for(const t of document.querySelectorAll(".torn")){let q=+t.dataset.seed*7919+1;const r=()=>(q=q*16807%2147483647)/2147483647;const pts=[];const ed=(x0,y0,x1,y1,n)=>{for(let k=0;k<n;k++){const f=k/n,j=r()*5;pts.push(((x0+(x1-x0)*f)+(y0===y1?0:(x0===0?j:-j))).toFixed(1)+"% "+((y0+(y1-y0)*f)+(x0===x1?0:(y0===0?j:-j))).toFixed(1)+"%")}};ed(0,0,100,0,14);ed(100,0,100,100,12);ed(100,100,0,100,14);ed(0,100,0,0,12);t.style.clipPath="polygon("+pts.join(",")+")"}
 for(const b of document.querySelectorAll("[data-bars]")){let h="",q=11;for(let k=0;k<26;k++){q=q*16807%2147483647;h+='<span style="width:'+(1+q%4)+'px"></span>'}b.innerHTML=h}
