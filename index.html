@@ -102,10 +102,10 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
 .tix h3{margin:6px 0 6px;font-size:clamp(40px,10vw,64px)}
 .tix p{margin:0;font-size:15px;font-weight:500;opacity:.95}
 .coll{position:relative;overflow:hidden}
-.dh{height:clamp(190px,52vw,280px);margin:0 -18px 14px}
+.dh{height:clamp(230px,64vw,330px);margin:0 -18px 14px}
 .coll>*{position:absolute;display:block}
 .coll .tn{background:var(--tc2)}
-.coll img.cut{width:auto;filter:drop-shadow(0 5px 6px #0004)}
+.coll img.cut{width:auto;filter:drop-shadow(0 3px 3px #0005)}.coll .ci{aspect-ratio:1;border-radius:50%}
 .coll img.bw{filter:grayscale(1) contrast(1.15) drop-shadow(0 5px 6px #0004)}
 .coll img.pr{object-fit:cover;border:5px solid #fbf6ec;box-shadow:0 6px 14px #0004}
 .coll img.pr.bw{filter:grayscale(1) contrast(1.1);box-shadow:0 6px 14px #0004}
@@ -115,7 +115,7 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
 .coll svg.bm{width:100%;height:100%;left:0;top:0}
 .phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:10px;margin-bottom:14px}
 .phead h2{margin:0}
-.ph{height:clamp(130px,34vw,200px)}
+.ph{height:clamp(150px,40vw,220px)}
 @media(max-width:520px){.phead{grid-template-columns:minmax(0,1fr)}.ph{order:-1;margin:0 -16px}}
 
 .dart>svg{width:100%;height:100%;display:block}
@@ -325,20 +325,20 @@ const ART=[
  ()=>g(54,66,-18,.9,`<path d="M-44 0 Q-44 -8 -30 -8 H34 Q50 -8 52 0 Q50 8 34 8 H-30 Q-44 8 -44 0Z" fill="#fff"/><path d="M-4 -8 L-22 -34 H-12 L14 -8Z M-4 8 L-22 34 H-12 L14 8Z" fill="#0a2a9e"/><path d="M-38 -8 L-46 -22 H-38 L-28 -8Z" fill="#e1251b"/>`)+g(118,72,8,.8,`<path d="M-14 -40 H14 V-32 Q24 -26 24 -4 Q24 28 0 40 Q-24 28 -24 -4 Q-24 -26 -14 -32Z" fill="#d9662b"/><path d="M-22 -4 H22 M-20 12 H20" stroke="#0d0b12" stroke-width="3"/><path d="M-24 -18 Q-36 -12 -26 4 M24 -18 Q36 -12 26 4" fill="none" stroke="#d9662b" stroke-width="5"/>`)+lbl(84,118,3,"CIAO LONDRA","#0d0b12","#fff",11)
 ];
 const DAYCOL=[
- [["tn","#2f4e8c",-4,8,58,92,-3,5],["cut","img/eye_t.webp",50,6,0,96,3],["cut","img/bigben.webp",22,-6,0,118,-2,"bw"],["cut","img/phonebox.webp",2,30,0,74,-5],["lb","Big Ben","#e8b83a","#191512",58,72,-5],["st","12:15|ARRIVO",74,6,22,"#191512","#e8b83a"]],
- [["bm"],["tn","#f2a7b8",50,20,52,80,4,9],["cut","img/band.webp",2,22,0,82,0],["cut","img/u2.webp",28,0,0,108,0],["st","U2|25.06",60,-2,34,"#191512","#e8b83a"],["lb","Cancelli 17:30","#d7262b","#fff",62,76,-4]],
- [["tn","#2f4e8c",50,4,54,86,4,13],["pr","img/houses.jpg",4,8,46,78,-5],["pr","img/museum.jpg",50,26,44,62,4],["tape",14,4,-12],["tape",62,20,10],["lb","Portobello Rd","#d7262b","#fff",6,80,-3]],
- [["tn","#e8b83a",-2,30,46,74,-4,17],["pr","img/flowers.jpg",6,6,42,74,-6],["cut","img/towerbridge_t.webp",44,22,0,62,2],["cut","img/guards.webp",80,4,0,98,0],["tape",16,2,-8],["lb","Columbia Rd","#191512","#fff",8,80,3]],
- [["tn","#d7262b",54,0,50,100,3,19],["pr","img/theatre.jpg",4,10,52,74,-4],["cut","img/stpauls.webp",56,6,0,104,0,"bw"],["tape",20,6,-10],["lb","West End","#e8b83a","#191512",8,78,-4],["lb","Musical 19:30","#fff","#191512",62,82,3]],
- [["tn","#e8b83a",-2,52,104,52,-2,23],["pr","img/stonehenge.jpg",8,6,84,80,-3,"bw"],["tape",40,0,-4],["lb","Stonehenge · 11:00","#191512","#fff",34,80,2]],
- [["tn","#2f4e8c",-4,40,70,64,-3,29],["cut","img/bus.webp",4,20,0,84,-4],["cut","img/taxi.webp",44,52,0,46,2],["cut","img/guards.webp",80,0,0,100,0],["st","CIAO|LONDRA",56,-2,28,"#d7262b","#fff"]]
+ [["ry","#e8b83a",50,105],["ci","#2f4e8c",4,6,42],["cut","img/eye_t.webp",48,10,0,96,0],["cut","img/bigben.webp",36,-6,0,128,-1,"bw"],["cut","img/phonebox.webp",16,34,0,72,-4],["cut","img/taxi.webp",50,62,0,44,2],["st","12:15|ARRIVO",76,2,22,"#191512","#e8b83a"],["lb","Big Ben","#e8b83a","#191512",4,82,-4]],
+ [["bm"],["ci","#f2a7b8",44,6,50],["cut","img/band.webp",8,28,0,84,0],["cut","img/u2.webp",28,0,0,114,0],["pr","img/drum.jpg",64,54,26,38,6],["st","U2|25.06",70,0,26,"#191512","#e8b83a"],["lb","Cancelli 17:30","#d7262b","#fff",4,82,-3]],
+ [["ci","#d7262b",56,-14,54],["pr","img/houses.jpg",4,6,40,84,-4],["pr","img/museum.jpg",32,32,42,56,3],["cut","img/bus.webp",70,30,0,78,-2],["tape",14,3,-12],["tape",46,28,8],["lb","Portobello Rd","#191512","#fff",6,80,-3]],
+ [["ry","#d7262b",64,108],["ci","#e8b83a",0,2,44],["pr","img/flowers.jpg",6,12,40,72,-6],["cut","img/towerbridge_t.webp",30,30,0,74,1],["cut","img/guards.webp",78,-4,0,112,0],["tape",18,8,-8],["lb","Columbia Rd","#191512","#fff",6,82,3]],
+ [["ry","#e8b83a",58,110],["ci","#d7262b",38,4,56],["pr","img/theatre.jpg",4,16,44,64,-4],["cut","img/stpauls.webp",44,-2,0,116,0,"bw"],["cut","img/taxi.webp",4,66,0,40,-2],["lb","West End","#e8b83a","#191512",6,6,-4],["lb","Musical 19:30","#fff","#191512",64,82,3]],
+ [["ci","#e8b83a",56,-22,62],["tn","#d7262b",-4,60,60,50,-3,23],["pr","img/stonehenge.jpg",4,8,84,76,-3,"bw"],["tape",40,2,-4],["st","GITA|29.06",74,48,24,"#d7262b","#fff"],["lb","Stonehenge · 11:00","#191512","#fff",8,82,2]],
+ [["ry","#2f4e8c",50,105],["ci","#e8b83a",30,2,44],["cut","img/bus.webp",2,8,0,100,-3],["cut","img/guards.webp",46,-6,0,116,0],["cut","img/taxi.webp",52,54,0,50,2],["st","CIAO|LONDRA",74,0,26,"#191512","#fff"]]
 ];
 const PCOL={
- prenota:[["tn","#e8b83a",8,14,70,80,-4,31],["cut","img/phonebox.webp",14,4,0,96,-4],["cut","img/taxi.webp",42,46,0,52,2],["lb","Da fare","#d7262b","#fff",60,14,5]],
- viaggio:[["tn","#2f4e8c",4,18,88,74,3,37],["cut","img/bus.webp",8,6,0,92,-3],["cut","img/taxi.webp",50,44,0,52,2],["st","CIA|STN",66,-4,32,"#191512","#e8b83a"]],
- concerto:[["bm"],["tn","#d7262b",20,26,64,70,-3,41],["pr","img/drum.jpg",4,24,30,56,-6],["cut","img/u2.webp",30,-2,0,108,0],["st","U2|25.06",64,-6,34,"#191512","#e8b83a"]],
- gf:[["tn","#7fd6a2",10,10,80,84,3,43],["pr","img/houses.jpg",14,6,38,82,-5],["pr","img/museum.jpg",52,22,38,60,6],["tape",24,2,-10],["lb","I'm coeliac","#191512","#fff",44,80,-3]],
- info:[["tn","#f2a7b8",6,16,84,78,-3,47],["cut","img/phonebox.webp",10,0,0,100,-3],["cut","img/guards.webp",64,0,0,100,0],["lb","999 · 112","#d7262b","#fff",30,70,4]]
+ prenota:[["ci","#e8b83a",24,0,40],["cut","img/bigben.webp",58,-12,0,140,0,"bw"],["cut","img/phonebox.webp",20,0,0,116,-3],["cut","img/taxi.webp",36,46,0,60,2],["lb","Da fare","#d7262b","#fff",70,72,5]],
+ viaggio:[["ry","#2f4e8c",40,110],["ci","#f2a7b8",6,8,32],["cut","img/bus.webp",16,-4,0,124,-3],["cut","img/taxi.webp",40,40,0,66,2],["st","CIA|STN",68,-6,28,"#191512","#e8b83a"]],
+ concerto:[["bm"],["ci","#d7262b",26,-4,46],["pr","img/drum.jpg",6,30,28,60,-6],["cut","img/u2.webp",30,-6,0,126,0],["st","U2|25.06",66,-6,30,"#191512","#e8b83a"]],
+ gf:[["ci","#7fd6a2",34,-14,48],["pr","img/houses.jpg",10,6,36,82,-5],["pr","img/museum.jpg",36,26,40,62,5],["tape",20,2,-10],["lb","I'm coeliac","#191512","#fff",50,78,-3]],
+ info:[["ci","#f2a7b8",30,4,40],["cut","img/phonebox.webp",24,-2,0,122,-3],["cut","img/guards.webp",50,-8,0,128,0],["lb","999 · 112","#d7262b","#fff",4,62,4]]
 };
 function starPts(){const a=[];for(let k=0;k<28;k++){const r=k%2?36:50,t=k*Math.PI/14-Math.PI/2;a.push((50+r*Math.cos(t)).toFixed(1)+","+(50+r*Math.sin(t)).toFixed(1))}return a.join(" ")}
 function tornPoly(seed){let q=seed*7919+1;const r=()=>(q=q*16807%2147483647)/2147483647;const pts=[];const ed=(x0,y0,x1,y1,n)=>{for(let k=0;k<n;k++){const f=k/n,j=r()*6;pts.push(((x0+(x1-x0)*f)+(y0===y1?0:(x0===0?j:-j))).toFixed(1)+"% "+((y0+(y1-y0)*f)+(x0===x1?0:(y0===0?j:-j))).toFixed(1)+"%")}};ed(0,0,100,0,14);ed(100,0,100,100,10);ed(100,100,0,100,14);ed(0,100,0,0,10);return "polygon("+pts.join(",")+")"}
@@ -351,6 +351,8 @@ function renderCol(el,spec){
   if(k==="tape")return '<i class="tape" style="left:'+p[1]+'%;top:'+p[2]+'%;transform:rotate('+p[3]+'deg)"></i>';
   if(k==="lb")return '<span class="lb" style="background:'+p[2]+';color:'+p[3]+';left:'+p[4]+'%;top:'+p[5]+'%;transform:rotate('+p[6]+'deg)">'+esc(p[1])+'</span>';
   if(k==="st"){const t=p[1].split("|");return '<svg class="st" viewBox="0 0 100 100" style="left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%;max-width:150px;transform:rotate(8deg)"><polygon points="'+starPts()+'" fill="'+p[5]+'"/><text x="50" y="50" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="'+(t[0].length>4?17:26)+'" fill="'+p[6]+'">'+esc(t[0])+'</text><text x="50" y="70" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="15" fill="#fff">'+esc(t[1]||"")+'</text></svg>'}
+  if(k==="ci")return '<i class="ci" style="background:'+p[1]+';left:'+p[2]+'%;top:'+p[3]+'%;width:'+p[4]+'%"></i>';
+  if(k==="ry"){let d="";for(let q=0;q<9;q++){const t0=Math.PI+q*Math.PI/9+.06,t1=t0+Math.PI/18;d+="M"+p[2]+" "+p[3]+"L"+(p[2]+200*Math.cos(t0)).toFixed(1)+" "+(p[3]+200*Math.sin(t0)).toFixed(1)+"L"+(p[2]+200*Math.cos(t1)).toFixed(1)+" "+(p[3]+200*Math.sin(t1)).toFixed(1)+"Z"}return '<svg class="bm" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+d+'" fill="'+p[1]+'" opacity=".9"/></svg>'}
   if(k==="bm")return '<svg class="bm" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M20 0 L36 60 H4Z M80 0 L96 60 H64Z M50 0 L62 60 H38Z" fill="#fff" opacity=".16"/></svg>';
   return "";
  }).join("");
