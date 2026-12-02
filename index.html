@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Londra giugno 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE a printed zine for two friends going to London: loud, cut-and-paste, still a working travel app
    IDEA a scrapbook of torn paper, cut-out photos and starburst stickers, set in condensed poster type like London show bills
@@ -29,8 +29,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 .brand svg{width:20px;height:20px}
 .count{background:var(--ink);color:var(--bg);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
 .hero{position:relative;margin-top:10px}
-h1{margin:0;font-size:clamp(96px,30vw,230px);position:relative;z-index:1;letter-spacing:-.01em}
-.collage{position:relative;width:100%;aspect-ratio:10/8;max-height:460px;margin-top:-9%;z-index:2}
+
+.collage{position:relative;width:100%;aspect-ratio:10/8;max-height:460px;margin-top:10px;z-index:2}
 .collage img,.collage .torn,.collage .burst{position:absolute;display:block}
 .collage .burst{height:auto;filter:drop-shadow(0 4px 6px #0004)}
 .collage img{width:auto;filter:drop-shadow(0 6px 8px #0003)}
@@ -53,6 +53,31 @@ nav button span{position:relative;z-index:1}
 nav button[aria-selected=true]{color:#fff}
 nav button[aria-selected=true]::before{content:"";position:absolute;inset:0 -2px;background:var(--red);clip-path:polygon(2% 12%,14% 4%,31% 10%,47% 2%,66% 9%,82% 3%,98% 10%,95% 34%,100% 58%,96% 88%,80% 96%,61% 90%,44% 98%,26% 91%,9% 97%,3% 74%,0 46%);transform:rotate(-2deg)}
 nav button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.headline{position:relative;margin:6px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;z-index:1}
+.headline .l1{font-size:clamp(92px,27vw,200px);line-height:.86}
+.headline .ser{font:italic 400 clamp(30px,7.4vw,58px)/1 "Instrument Serif",Georgia,serif;text-transform:none;margin:2px 0 4px}
+.headline .l3{font-size:clamp(34px,8vw,64px);line-height:.95}
+.ell{position:absolute;left:-4%;top:6%;width:108%;height:92%;color:var(--ink);opacity:.8;pointer-events:none}
+.marq{background:var(--dark);color:#f2eadb;overflow:hidden;margin-top:26px;padding:12px 0}
+.mtrack{display:flex;gap:22px;width:max-content;animation:mq 38s linear infinite}
+.mtrack span{font:400 clamp(34px,7vw,52px)/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
+.index{padding-top:8px}
+.row{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 90px;grid-template-areas:"t a" "d a" "m a";gap:2px 16px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font:inherit;cursor:pointer;padding:22px 0;overflow:hidden}
+.row::after{content:"";position:absolute;right:-30px;top:50%;width:200px;height:200px;margin-top:-100px;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);opacity:.55;pointer-events:none;transition:opacity .3s}
+.row:hover::after,.row:focus-visible::after{opacity:.9}
+.row:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.rt{grid-area:t;font-size:clamp(40px,9vw,64px)}
+.rd{grid-area:d;font:400 14px/1.5 "DM Mono",ui-monospace,monospace;color:var(--soft);max-width:44ch}
+.rm{grid-area:m;font:500 12px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.arr{grid-area:a;position:relative;z-index:1;width:90px;height:90px;transition:transform .25s}
+.row:hover .arr{transform:translateX(6px)}
+.totop{position:fixed;left:16px;bottom:16px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px #0002;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+.totop svg{width:22px;height:22px}
+.next .lab,.tlab{font-family:"DM Mono",ui-monospace,monospace;font-weight:500;letter-spacing:.02em}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 56px;padding:16px 0}.rm{display:none}.arr{width:56px;height:56px}}
 .panel[hidden]{display:none}
 section{padding:18px 0 8px}
 h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
@@ -153,7 +178,7 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
 <header class="wrap">
   <div class="top"><div class="brand disp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.4 6.3L19 5l-4.3 5L19 15l-6.6-1.3L10 20l-2.4-6.3L1 15l4.3-5L1 5l6.6 1.3z" fill="#d7262b"/></svg>Londra '27</div><span class="count" id="count">—</span></div>
   <div class="hero">
-    <h1 class="disp">Londra</h1>
+    <h1 class="headline"><svg class="ell" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="130" rx="292" ry="96" transform="rotate(-9 300 130)" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="disp l1">Londra</span><span class="ser">in due, per sei notti</span><span class="disp l3">24 — 30 giugno</span></h1>
     <div class="collage" aria-label="Collage di Londra: Big Ben, London Eye, St Paul's, Tower Bridge, cabina telefonica, bus rosso, taxi nero e guardie">
       <i class="torn" data-seed="3" style="--c:var(--blue);left:4%;top:6%;width:46%;height:62%;transform:rotate(-4deg)"></i>
       <i class="torn" data-seed="7" style="--c:var(--pink);right:2%;top:14%;width:44%;height:54%;transform:rotate(5deg)"></i>
@@ -172,6 +197,8 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
     <div class="next" id="next"></div>
   </div>
 </header>
+<div class="marq" aria-hidden="true"><div class="mtrack"><span style="color:#e8b83a">Big Ben,</span><span>Camden,</span><span style="color:#f2a7b8">U2,</span><span>Portobello,</span><span style="color:#8fb0ff">Tower Bridge,</span><span>West End,</span><span style="color:#e8b83a">Stonehenge,</span><span>Borough,</span><span style="color:#f2a7b8">British Museum,</span><span>Covent Garden,</span><span style="color:#e8b83a">Big Ben,</span><span>Camden,</span><span style="color:#f2a7b8">U2,</span><span>Portobello,</span><span style="color:#8fb0ff">Tower Bridge,</span><span>West End,</span><span style="color:#e8b83a">Stonehenge,</span><span>Borough,</span><span style="color:#f2a7b8">British Museum,</span><span>Covent Garden,</span></div></div>
+<section class="wrap index" aria-label="Indice del viaggio"><button class="row" data-go="programma" style="--g:#e8b83a"><span class="rt disp">Programma</span><span class="rd">Sette giorni, giorno per giorno: cosa fare, cosa avere pronto, dove mangiare.</span><span class="rm">Apri</span><svg class="arr" viewBox="0 0 90 90" aria-hidden="true"><path d="M8 28 H48 V8 L84 45 L48 82 V62 H8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="row" data-go="prenota" style="--g:#f2a7b8"><span class="rt disp">Da prenotare</span><span class="rd">Biglietti, ingressi e documenti, con le date in cui conviene muoversi.</span><span class="rm">Apri</span><svg class="arr" viewBox="0 0 90 90" aria-hidden="true"><path d="M8 28 H48 V8 L84 45 L48 82 V62 H8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="row" data-go="viaggio" style="--g:#8fb0ff"><span class="rt disp">Voli e hotel</span><span class="rd">Ryanair Ciampino ↔ Stansted e il Tavistock Hotel a Bloomsbury.</span><span class="rm">Apri</span><svg class="arr" viewBox="0 0 90 90" aria-hidden="true"><path d="M8 28 H48 V8 L84 45 L48 82 V62 H8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="row" data-go="concerto" style="--g:#d7262b"><span class="rt disp">Concerto</span><span class="rd">U2 · The Greatest Show On Earth, venerdì 25 al Tottenham Hotspur Stadium.</span><span class="rm">Apri</span><svg class="arr" viewBox="0 0 90 90" aria-hidden="true"><path d="M8 28 H48 V8 L84 45 L48 82 V62 H8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="row" data-go="gf" style="--g:#7fd6a2"><span class="rt disp">Senza glutine</span><span class="rd">Ristoranti e banchi sicuri per celiaci, zona per zona.</span><span class="rm">Apri</span><svg class="arr" viewBox="0 0 90 90" aria-hidden="true"><path d="M8 28 H48 V8 L84 45 L48 82 V62 H8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="row" data-go="info" style="--g:#e8b83a"><span class="rt disp">Info utili</span><span class="rd">Emergenze, metro, prese elettriche e documenti.</span><span class="rm">Apri</span><svg class="arr" viewBox="0 0 90 90" aria-hidden="true"><path d="M8 28 H48 V8 L84 45 L48 82 V62 H8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></section>
 <nav><div class="wrap" role="tablist" aria-label="Sezioni" id="tabs"><button role="tab" data-tab="programma"><span>Programma</span></button><button role="tab" data-tab="prenota"><span>Da prenotare</span></button><button role="tab" data-tab="viaggio"><span>Voli e hotel</span></button><button role="tab" data-tab="concerto"><span>Concerto</span></button><button role="tab" data-tab="gf"><span>Senza glutine</span></button><button role="tab" data-tab="info"><span>Info</span></button></div></nav>
 <main class="wrap">
 <section id="p-programma" class="panel" role="tabpanel">
@@ -220,6 +247,7 @@ h2{font-size:clamp(54px,13vw,96px);margin:0 0 14px}
   <p class="note"><span>Le spunte restano salvate su questo telefono o computer.</span><button class="reset" id="reset" type="button">Azzera le spunte</button></p>
 </section>
 </main>
+<button class="totop" id="totop" type="button" aria-label="Torna su"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <script>
 
 {
@@ -352,6 +380,8 @@ tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"
 window.addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
 showTab(location.hash.slice(1));
 document.getElementById("gfz").innerHTML=ZONES.map(z=>'<div class="zone"><h3>'+esc(z[0])+'</h3><ul class="food">'+z[1].map(fli).join("")+'</ul></div>').join("")+'<div class="legend"><span>'+T.c+' tutto il locale</span><span>'+T.u+' accreditato</span><span>'+T.o+' opzioni dedicate</span></div>';
+for(const r of document.querySelectorAll(".row"))r.addEventListener("click",()=>{showTab(r.dataset.go);const nv=document.querySelector("nav");window.scrollTo({top:nv.offsetTop})});
+{const tt=document.getElementById("totop");addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>600),{passive:true});tt.addEventListener("click",()=>window.scrollTo({top:0}))}
 drawDays();drawTodo();
 }
 </script>
