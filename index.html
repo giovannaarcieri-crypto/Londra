@@ -72,8 +72,8 @@ nav button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.mtrack{animation-duration:90s;-webkit-animation-duration:90s}}
 .index{padding-top:8px;padding-bottom:90px}
 .row{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 90px;grid-template-areas:"t a" "d a" "m a";gap:2px 16px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font:inherit;cursor:pointer;padding:22px 0;overflow:hidden}
-.row::after{content:"";position:absolute;right:clamp(-30px,-4vw,-10px);top:50%;width:clamp(110px,30vw,200px);aspect-ratio:1;height:auto;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);opacity:.32;pointer-events:none;transition:opacity .3s}
-.row:hover::after,.row:focus-visible::after{opacity:.6}
+.row::after{content:"";position:absolute;right:-30px;top:50%;width:200px;height:200px;margin-top:-100px;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);opacity:.55;pointer-events:none;transition:opacity .3s}
+.row:hover::after,.row:focus-visible::after{opacity:.9}
 .row:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .rt{grid-area:t;font-size:clamp(40px,9vw,64px)}
 .rd{grid-area:d;font:400 14px/1.5 "DM Mono",ui-monospace,monospace;color:var(--soft);max-width:44ch}
