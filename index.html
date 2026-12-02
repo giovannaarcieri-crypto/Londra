@@ -32,8 +32,19 @@ h1{margin:0;font:800 clamp(40px,9vw,62px)/1 Outfit,sans-serif;letter-spacing:-.0
 .scene{display:block;width:100%;height:clamp(150px,30vw,230px);margin-top:-10px}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--panel);box-shadow:var(--shadow)}
-nav a:hover,nav a:focus-visible{background:var(--red);color:#fff;outline:none}
+nav button{flex:none;font:700 15px/1 "Hanken Grotesk",sans-serif;color:var(--ink);border:0;cursor:pointer;padding:12px 16px;min-height:44px;border-radius:999px;background:var(--panel);box-shadow:var(--shadow)}
+nav button:hover{background:color-mix(in srgb,var(--red) 14%,var(--panel))}
+nav button[aria-selected=true]{background:var(--red);color:#fff}
+nav button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.panel[hidden]{display:none}
+.ready{margin:16px 20px 4px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,var(--panel))}
+.ready h4,.tlh{margin:0 0 4px;font:700 16px/1.2 Outfit,sans-serif;color:var(--c)}
+.tlh{margin:18px 20px 0}
+.ready ul{list-style:none;margin:0;padding:0}
+.ready li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:7px 0}
+.ready label{cursor:pointer;font-size:15px}
+.ready li.done label{text-decoration:line-through;color:var(--soft)}
+.ready .empty{color:var(--soft);font-size:15px;padding:4px 0}
 section{padding:30px 0 6px}
 h2{font:800 30px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;position:relative}
@@ -100,7 +111,7 @@ h2{font:800 30px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
 .vic{background:#0098d4}.pic{background:#1c3f94}
 .note{font-size:14px;color:var(--soft);margin:22px 0 36px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .reset{font:inherit;font-size:14px;background:var(--panel);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
-@media(max-width:520px){.day b{font-size:18px}.day small{font-size:12px}.day{border-radius:12px;min-height:58px}.tl{padding:6px 14px 10px}.tl li{grid-template-columns:4em 1fr auto;gap:2px 10px}.t{font-size:15px}.dtop{padding:16px}}
+@media(max-width:520px){.day b{font-size:18px}.day small{font-size:12px}.day{border-radius:12px;min-height:58px}.tl{padding:6px 14px 10px}.tl li{grid-template-columns:4em 1fr auto;gap:2px 10px}.t{font-size:15px}.dtop{padding:16px}.ready{margin:14px 14px 4px}.tlh{margin:16px 14px 0}nav button{padding:10px 13px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.day{transition:none}.day.on{transform:none}}
 </style>
 </head>
@@ -112,19 +123,21 @@ h2{font:800 30px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
   </div>
   <svg class="scene" id="scene" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </header>
-<nav><div class="wrap"><a href="#programma">Programma</a><a href="#prenota">Da prenotare</a><a href="#viaggio">Voli e hotel</a><a href="#concerto">Concerto</a><a href="#info">Info utili</a></div></nav>
+<nav><div class="wrap" role="tablist" aria-label="Sezioni" id="tabs"><button role="tab" data-tab="programma">Programma</button><button role="tab" data-tab="prenota">Da prenotare</button><button role="tab" data-tab="viaggio">Voli e hotel</button><button role="tab" data-tab="concerto">Concerto</button><button role="tab" data-tab="info">Info utili</button></div></nav>
 <main class="wrap">
-<section id="programma">
+<section id="programma" class="panel" role="tabpanel">
   <h2>Programma</h2>
   <div class="days" id="days" role="tablist" aria-label="Giorni del viaggio"></div>
-  <div class="dcard" id="dcard"><div class="dtop"><h3 id="dtitle"></h3><p id="dsub"></p></div><ul class="tl" id="tl"></ul></div>
+  <div class="dcard" id="dcard"><div class="dtop"><h3 id="dtitle"></h3><p id="dsub"></p></div>
+    <div class="ready"><h4>Da avere pronto</h4><ul id="ready"></ul></div>
+    <h4 class="tlh">Cosa fare</h4><ul class="tl" id="tl"></ul></div>
 </section>
-<section id="prenota">
+<section id="prenota" class="panel" role="tabpanel" hidden>
   <h2>Da prenotare e fare</h2>
   <div class="prog"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="arc" cx="28" cy="28" r="23" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" transform="rotate(-90 28 28)" stroke-dasharray="0 999"/></svg><div><b id="ptxt"></b><br><span>cose fatte</span></div></div>
   <div id="todo"></div>
 </section>
-<section id="viaggio">
+<section id="viaggio" class="panel" role="tabpanel" hidden>
   <h2>Voli e hotel</h2>
   <div class="passes">
     <div class="pass" style="--pc:#e3342f"><div class="main"><span class="lbl">Andata · gio 24 giugno · Ryanair</span><div class="route"><b>CIA</b><i></i><b>STN</b></div><p><b>10:35 → 12:15</b></p><p class="k">Check-in online gratis da 24 ore prima</p></div><div class="stub">ANDATA</div></div>
@@ -136,14 +149,14 @@ h2{font:800 30px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
     <div class="card" style="--cc:#0098d4"><h3>Stansted ↔ hotel, circa 1 h 15</h3><ol class="steps"><li><b>Stansted Express</b> fino a <b>Tottenham Hale</b>, ~35 min. Biglietto online, niente contactless ai tornelli</li><li><span class="pill vic">Victoria</span> verso Brixton fino a <b>Euston</b>, 5 fermate</li><li>A piedi fino all'hotel, 8 min</li></ol><p class="k">Al ritorno al contrario: in aeroporto per le 16:15–16:30</p></div>
   </div>
 </section>
-<section id="concerto">
+<section id="concerto" class="panel" role="tabpanel" hidden>
   <h2>Concerto · ven 25 giugno</h2>
   <div class="cards">
     <div class="card" style="--cc:#0098d4"><h3>Andata</h3><ol class="steps"><li>A piedi fino a <b>Euston</b>, 8 min</li><li><span class="pill vic">Victoria</span> direzione <b>Walthamstow Central</b>, scendete a <b>Tottenham Hale</b>, 5 fermate</li><li>A piedi fino al Tottenham Hotspur Stadium, 20–25 min</li></ol></div>
     <div class="card" style="--cc:#5a4aa8"><h3>Ritorno</h3><p>Stesso percorso al contrario fino a Euston.</p><p>Se Tottenham Hale è troppo affollata, prendete la stessa linea a <b>Seven Sisters</b>.</p><p class="k">Qualche giorno prima controllate su TfL chiusure o lavori.</p></div>
   </div>
 </section>
-<section id="info">
+<section id="info" class="panel" role="tabpanel" hidden>
   <h2>Info utili</h2>
   <div class="cards">
     <div class="card" style="--cc:#e3342f"><h3>Emergenze</h3><p class="big">999 · 112</p><p>Polizia, ambulanza, vigili del fuoco</p><p><b>111</b> per assistenza medica non urgente</p></div>
@@ -164,6 +177,15 @@ const DAYS=[
  {d:"2027-06-28",n:"Lun",c:"#1c3f94",t:"Città, Abbey e musical",s:"St Paul's → Bankside → Westminster",i:[["9:00","St Paul's Cathedral","Salite sulla cupola appena apre"],["10:30","Millennium Bridge e Tate Modern","Vista dal decimo piano"],["13:00","Borough Market","Pranzo, 10 minuti a piedi lungo il fiume"],["15:00","Westminster Abbey","Controllate l'orario dell'ultimo ingresso"],["17:00","St James's Park e Buckingham Palace","Passeggiata fino al palazzo"],["19:30","Musical nel West End","Spettacolo serale"]]},
  {d:"2027-06-29",n:"Mar",c:"#4f7d2a",t:"Stonehenge",s:"Gita in giornata via Salisbury",i:[["8:30","Treno Waterloo → Salisbury","Linea Northern da Euston a Waterloo, poi circa 1 ora e mezza"],["10:15","Stonehenge Tour bus","Dalla stazione di Salisbury, circa 33 minuti"],["11:00","Stonehenge","Ingresso a orario prenotato"],["15:00","Cattedrale di Salisbury","Custodisce una copia originale della Magna Carta"],["Sera","Rientro a Londra","Treno Salisbury → Waterloo"]]},
  {d:"2027-06-30",n:"Mer",c:"#c2407a",t:"Ultima mattina e partenza",s:"Volo alle 18:30 da Stansted",i:[["10:00","Check-out e trolley in deposito","Chiedete all'hotel di tenervi il bagaglio"],["10:30","British Museum","10 minuti a piedi, gratuito"],["13:00","Pranzo a Bloomsbury",""],["15:00","Partenza per Stansted","Euston, linea Victoria, Tottenham Hale, Stansted Express"]]}
+];
+const READY=[
+ ["Passaporto e ETA approvata","Carta d'imbarco di andata sul telefono","Biglietti Stansted Express","Carta contactless per la metro","Prenotazione London Eye"],
+ ["Biglietti del concerto sul telefono","Telefono carico e power bank","Carta contactless per la metro"],
+ ["Carta contactless per la metro","Qualcosa per il picnic a Hyde Park"],
+ ["Biglietti Torre di Londra","Prenotazione Sky Garden","Carta contactless per la metro"],
+ ["Biglietti St Paul's","Biglietti Westminster Abbey","Biglietti del musical"],
+ ["Biglietti treno Waterloo ↔ Salisbury","Biglietto Stonehenge Tour bus","Ingresso Stonehenge con orario","Giacca leggera: a Stonehenge c'è vento"],
+ ["Carta d'imbarco di ritorno sul telefono","Biglietti Stansted Express","Trolley pesato, max 10 kg","Passaporto"]
 ];
 const TODO=[
  ["Trasporti",[["sx","Stansted Express 24 e 30 giugno","Dal sito ufficiale, biglietti anticipati","dal 2 gennaio"],["sal","Treno Waterloo ↔ Salisbury, 29 giugno","Prima si prenota, meno si paga","appena in vendita"],["bus","Stonehenge Tour bus","Da Salisbury, per il 29","con il treno"]]],
@@ -210,6 +232,8 @@ function drawDays(){
  const x=DAYS[sel];dcard.style.setProperty("--c",x.c);
  document.getElementById("dtitle").textContent=x.n+" "+Number(x.d.slice(8))+" giugno · "+x.t;
  document.getElementById("dsub").textContent=x.s;
+ const rd=READY[sel]||[];
+ document.getElementById("ready").innerHTML=rd.length?rd.map((r,j)=>{const id="r"+sel+"-"+j,on=!!st[id];return '<li class="'+(on?"done":"")+'"><input type="checkbox" class="chk" id="'+id+'"'+(on?" checked":"")+'><label for="'+id+'">'+esc(r)+'</label></li>'}).join(""):'<li class="empty">Niente di speciale oggi</li>';
  tl.innerHTML=x.i.map((r,j)=>{const id="d"+sel+"-"+j,on=!!st[id];return '<li class="'+(on?"done":"")+'"><span class="t">'+esc(r[0])+'</span><div><h4>'+esc(r[1])+'</h4>'+(r[2]?'<p>'+esc(r[2])+'</p>':"")+'</div><input type="checkbox" class="chk" id="'+id+'" aria-label="Fatto: '+esc(r[1])+'"'+(on?" checked":"")+'></li>'}).join("");
 }
 function drawTodo(){
@@ -222,6 +246,17 @@ days.addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;
 days.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;sel=(sel+(e.key==="ArrowRight"?1:6))%7;drawDays();document.getElementById("day"+sel).focus()});
 document.addEventListener("change",e=>{const c=e.target;if(!c.classList.contains("chk"))return;if(c.checked)st[c.id]=1;else delete st[c.id];save();if(c.id.startsWith("t-"))drawTodo();else drawDays()});
 document.getElementById("reset").addEventListener("click",function(){if(this.dataset.sure){st={};save();drawDays();drawTodo();this.textContent="Azzera le spunte";delete this.dataset.sure}else{this.dataset.sure=1;this.textContent="Tocca di nuovo per confermare"}});
+const TABS=["programma","prenota","viaggio","concerto","info"],tabs=document.getElementById("tabs");
+function showTab(n,focus){
+ if(!TABS.includes(n))n="programma";
+ for(const b of tabs.querySelectorAll("button")){const on=b.dataset.tab===n;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
+ for(const p of document.querySelectorAll(".panel"))p.hidden=p.id!==n;
+ if(location.hash.slice(1)!==n)history.replaceState(null,"","#"+n);
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;showTab(b.dataset.tab);window.scrollTo({top:document.querySelector("nav").offsetTop,behavior:"auto"})});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const cur=TABS.indexOf(tabs.querySelector('[aria-selected="true"]').dataset.tab);showTab(TABS[(cur+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length],true)});
+window.addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
 drawDays();drawTodo();
 }
 </script>
